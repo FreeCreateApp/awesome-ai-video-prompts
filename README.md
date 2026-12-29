@@ -14,7 +14,7 @@
 [![Tests](https://img.shields.io/badge/tests-55%20passing-22c55e?style=flat-square)](test)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-blue?style=flat-square)](package.json)
 
-[🌐 Browse online](https://manallen.github.io/awesome-ai-video-prompts/) ·
+[🌐 Browse online](https://freecreateapp.github.io/awesome-ai-video-prompts/) ·
 [🚀 Quick start](#-quick-start) ·
 [📚 Curated scenes](#-layer-1--curated-scenes) ·
 [🗃 Imported library](#-layer-2--imported-library) ·
@@ -59,7 +59,7 @@ upstream collection's own confidence tier. Nothing is re-graded or laundered.
 ## 🚀 Quick start
 
 ```bash
-git clone https://github.com/manallen/awesome-ai-video-prompts.git
+git clone https://github.com/FreeCreateApp/awesome-ai-video-prompts.git
 cd awesome-ai-video-prompts
 
 # Curated layer
@@ -523,7 +523,7 @@ keeping `upstreamTier` visible.
 
 | | |
 |---|---|
-| 🌐 Browse | [manallen.github.io/awesome-ai-video-prompts](https://manallen.github.io/awesome-ai-video-prompts/) |
+| 🌐 Browse | [freecreateapp.github.io/awesome-ai-video-prompts](https://freecreateapp.github.io/awesome-ai-video-prompts/) |
 | 🌐 Product | **[freecreate.app](https://freecreate.app)** — run these workflows in the browser |
 | 🎬 Video workspace | [freecreate.app/video](https://freecreate.app/video) · [image-to-video](https://freecreate.app/image-to-video-generator) · [motion control](https://freecreate.app/motion-control-ai) |
 | 🖼 Image tools | [freecreate.app/image-tools](https://freecreate.app/image-tools) |

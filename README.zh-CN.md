@@ -7,7 +7,7 @@
 [![Imported](https://img.shields.io/badge/imported-2509-06b6d4?style=flat-square)](prompts/library.json)
 [![License](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
 
-[English README →](README.md) · [🌐 在线浏览](https://manallen.github.io/awesome-ai-video-prompts/)
+[English README →](README.md) · [🌐 在线浏览](https://freecreateapp.github.io/awesome-ai-video-prompts/)
 
 ## 为什么做这个
 
@@ -29,7 +29,7 @@ GitHub 上的"提示词合集"绝大多数是：一个人用一种写法，复�
 ## 🚀 快速开始
 
 ```bash
-git clone https://github.com/manallen/awesome-ai-video-prompts.git
+git clone https://github.com/FreeCreateApp/awesome-ai-video-prompts.git
 cd awesome-ai-video-prompts
 
 # 原创层
@@ -203,7 +203,7 @@ aivp validate --all          # 全库门禁：0 error，0 warning
 
 | | |
 |---|---|
-| 🌐 在线浏览 | [manallen.github.io/awesome-ai-video-prompts](https://manallen.github.io/awesome-ai-video-prompts/) |
+| 🌐 在线浏览 | [freecreateapp.github.io/awesome-ai-video-prompts](https://freecreateapp.github.io/awesome-ai-video-prompts/) |
 | 🌐 产品 | **[freecreate.app](https://freecreate.app)** |
 | 🎬 视频工作台 | [视频](https://freecreate.app/video) · [图生视频](https://freecreate.app/image-to-video-generator) · [动作控制](https://freecreate.app/motion-control-ai) |
 | 🖼 图片工具 | [freecreate.app/image-tools](https://freecreate.app/image-tools) |

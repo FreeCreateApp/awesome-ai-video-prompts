@@ -7,10 +7,10 @@
   "homepage": "https://freecreate.app",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/manallen/awesome-ai-video-prompts.git"
+    "url": "git+https://github.com/FreeCreateApp/awesome-ai-video-prompts.git"
   },
   "bugs": {
-    "url": "https://github.com/manallen/awesome-ai-video-prompts/issues"
+    "url": "https://github.com/FreeCreateApp/awesome-ai-video-prompts/issues"
   },
   "keywords": [
     "ai-video",

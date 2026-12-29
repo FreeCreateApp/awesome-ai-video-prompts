@@ -61,4 +61,4 @@ Curated model ids:
   gemini-omni, runway-gen4.5, happyhorse-1.0, sora-2 (retired)
 
 Docs: https://freecreate.app
-Site: https://manallen.github.io/awesome-ai-video-prompts/
+Site: https://freecreateapp.github.io/awesome-ai-video-prompts/
