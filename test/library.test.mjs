@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { loadModels, loadScenes } from "../src/models.mjs";
+import { loadModels, loadScenes, resolveModelId } from "../src/models.mjs";
 import { searchScenes, tokenize } from "../src/search.mjs";
 import { translate, parseLabeled, parseFourBlock, renderFor } from "../src/translate.mjs";
 import { validatePrompt, validateAll, countWords } from "../src/validate.mjs";
@@ -9,8 +9,8 @@ import { validatePrompt, validateAll, countWords } from "../src/validate.mjs";
 const models = loadModels();
 const scenes = loadScenes();
 
-test("dataset: 10 scenes, every scene covers every model", () => {
-  assert.equal(scenes.length, 10);
+test("dataset: 12 scenes, every scene covers every model", () => {
+  assert.equal(scenes.length, 12);
   for (const scene of scenes) {
     assert.ok(scene.id, "scene id");
     assert.ok(scene.title, "scene title");
@@ -19,6 +19,17 @@ test("dataset: 10 scenes, every scene covers every model", () => {
       assert.ok(scene.prompts[model.id].prompt.trim().length > 20, `${scene.id}/${model.id} too short`);
     }
   }
+});
+
+test("models: resolves modern 2026-12-30 aliases to canonical model IDs", () => {
+  assert.equal(resolveModelId("kling-4.5", models), "kling-3.0");
+  assert.equal(resolveModelId("seedance-2.6", models), "seedance-2.0");
+  assert.equal(resolveModelId("wan-3.0", models), "wan-2.7");
+  assert.equal(resolveModelId("omni-1.2-flash", models), "gemini-omni");
+  assert.equal(resolveModelId("minimax-h3", models), "hailuo-02");
+  assert.equal(resolveModelId("happyhorse-1.1", models), "happyhorse-1.0");
+  assert.equal(resolveModelId("veo-3-1", models), "veo-3.1");
+  assert.equal(resolveModelId("does-not-exist", models), null);
 });
 
 test("dataset: model ids are unique and statuses are known", () => {
@@ -69,6 +80,8 @@ test("search: ranks the right scene first", () => {
     ["skateboard kickflip", "scene-07-action-sports"],
     ["mountain sunrise timelapse", "scene-08-nature-timelapse"],
     ["chrome liquid", "scene-09-abstract-liquid"],
+    ["ecommerce runway trench coat", "scene-11-ecommerce-runway"],
+    ["architectural relight pavilion dusk", "scene-12-architectural-relight"],
   ];
   for (const [query, expected] of cases) {
     const [top] = searchScenes(query, scenes, { limit: 1 });
@@ -151,4 +164,21 @@ test("renderFor: compact prose respects the word ceiling", () => {
   const source = scenes.find((s) => s.id === "scene-10-wuxia-duel").prompts["kling-3.0"].prompt;
   const out = translate({ prompt: source, from: kling.id, to: hh.id }, models);
   assert.ok(countWords(out.prompt) <= 56, `got ${countWords(out.prompt)} words`);
+});
+
+test("translate and validate accept modern generation aliases", () => {
+  const sora = scenes.find((s) => s.id === "scene-11-ecommerce-runway").prompts["sora-2"].prompt;
+  const out = translate({ prompt: sora, from: "sora-2", to: "kling-4.5" }, models);
+  assert.equal(out.deterministic, true);
+  assert.equal(out.to, "kling-3.0");
+  assert.equal(out.requestedTo, "kling-4.5");
+  assert.match(out.prompt, /^Action: /m);
+
+  const lint = validatePrompt(
+    scenes.find((s) => s.id === "scene-12-architectural-relight").prompts["seedance-2.0"].prompt,
+    "seedance-2.6",
+    models,
+  );
+  assert.equal(lint.ok, true);
+  assert.equal(lint.modelId, "seedance-2.0");
 });

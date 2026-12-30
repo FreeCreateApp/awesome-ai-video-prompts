@@ -1,0 +1,55 @@
+{
+  "id": "scene-11-ecommerce-runway",
+  "title": "E-commerce lookbook — 6-second studio runway walk with fabric drape",
+  "category": "ecommerce-fashion",
+  "useCase": "Apparel PDP hero video, seasonal lookbook, paid social fashion ad",
+  "difficulty": "intermediate",
+  "input": "One garment lookbook photo: a model in a tailored olive linen trench coat on a warm plaster studio cyc",
+  "anchor": {
+    "subject": "A tall fashion model wearing a tailored olive linen trench coat over a cream knit top and wide-leg trousers, keeping face and garment cut identical",
+    "scene": "Minimalist daylight studio with curved warm plaster cyclorama wall and pale poured-concrete floor",
+    "motion": "Six-second steady walk toward camera, one clean quarter-turn pause at center mark so the coat hem swings and settles naturally",
+    "mood": "Editorial, crisp, tactile luxury retail",
+    "camera": "Full-body tracking pullback on a smooth studio track, 50mm lens, eye-level",
+    "audio": "Soft leather-sole footsteps on concrete, quiet studio room tone, subtle linen rustle, no music",
+    "light": "Large diffused overhead softbox with crisp directional rim light tracing the linen weave and lapel stitching"
+  },
+  "prompts": {
+    "seedance-2.0": {
+      "prompt": "Keep the fashion model from the reference image unchanged in face, hairstyle, and exact tailored olive linen trench coat over a cream knit top and wide-leg trousers. She walks smoothly toward the lens across a pale poured-concrete floor in a minimalist daylight studio with a curved warm plaster cyclorama wall, then executes one clean quarter-turn pause at the center mark so the belted coat hem swings and settles with realistic fabric weight. A large diffused overhead softbox illuminates the scene while a crisp directional rim light traces the linen weave and lapel stitching. Full-body tracking pullback on a smooth studio track at eye level with a 50mm lens, steady horizon. Editorial luxury retail realism, soft leather-sole footsteps on concrete, subtle linen rustle, quiet studio room tone, no music. Preserve button count, collar geometry, and garment color; no fabric melting, no logo, no text, no watermark, no subtitles.",
+      "notes": "Lead with face and garment lock before the walk verb; Seedance 2.6 keeps coat drape natural when button and collar geometry are explicitly anchored."
+    },
+    "kling-3.0": {
+      "prompt": "Scene: Minimalist daylight photo studio with a curved warm plaster cyclorama wall and pale poured-concrete floor, large diffused overhead softbox plus directional rim light tracing the linen weave.\nCharacters: One tall fashion model from the reference image, preserving identical face, hairstyle, tailored olive linen trench coat, cream knit top, and wide-leg trousers.\nAction: Over 6 seconds she walks steadily toward camera, hits a center mark, and makes one clean quarter-turn pause so the coat hem swings and settles naturally.\nCamera: Full-body eye-level tracking pullback on a smooth studio track, 50mm lens, steady framing.\nAudio & Style: Soft leather-sole footsteps on concrete, subtle linen rustle, quiet studio room tone, no music. Crisp editorial luxury lookbook realism.\nNegative: no face drift, no wardrobe alteration, no fabric melting, no extra buttons, no added accessories, no text, no watermark, no subtitles.",
+      "notes": "Kling 4.5 / 3.0 holds garment lapels and button lines cleanly when exclusions list fabric melting and extra buttons in the Negative block."
+    },
+    "veo-3.1": {
+      "prompt": "Keep the fashion model from the reference image identical in face, hairstyle, and tailored olive linen trench coat layered over a cream knit top and wide-leg trousers. In a minimalist daylight studio with a curved warm plaster cyclorama wall and pale poured-concrete floor, she walks smoothly toward camera for 6 seconds and makes one clean quarter-turn pause at center mark so the coat hem swings and settles naturally. A large diffused overhead softbox and a directional rim light highlight the linen weave and lapel stitching. Full-body eye-level tracking pullback on a smooth studio track, 50mm lens, crisp editorial fashion lookbook realism, avoid fabric warping, no logo, no subtitles, no watermark.\n\nDialogue: none.\nAudio: soft leather-sole footsteps on concrete, faint linen rustle on the turn, quiet studio room tone, no music.",
+      "notes": "Veo 3.1 captures crisp footstep cadence and cloth rustle; state 'no music' explicitly so it does not score a runway track."
+    },
+    "wan-2.7": {
+      "prompt": "Entity: One tall fashion model from the reference image, preserving identical face, hairstyle, tailored olive linen trench coat, cream knit top, and wide-leg trousers.\nScene: Minimalist daylight photo studio with curved warm plaster cyclorama wall, pale poured-concrete floor, large diffused overhead softbox, and crisp directional rim light tracing the linen weave.\nMotion: Steady 6-second walk toward camera followed by one clean quarter-turn pause at center mark so the coat hem swings and settles naturally. Full-body eye-level tracking pullback on a smooth studio track, 50mm lens; avoid fabric warping, no text, no watermark.\nSound: Soft leather-sole footsteps on concrete, subtle linen rustle, quiet studio room tone, no music.",
+      "notes": "Put garment structure in Entity and keep Motion strictly focused on stride cadence and hem inertia so Wan 3.0 / 2.7 does not redraw the lapel."
+    },
+    "hailuo-02": {
+      "prompt": "The fashion model from the reference image walks steadily toward camera for 6 seconds across pale concrete against a warm plaster cyclorama, pausing in a clean quarter-turn so her tailored olive linen trench coat swings and settles with real weight. Same face, cream knit top, and trousers unchanged; eye-level tracking pullback, soft studio light, quiet footsteps, no music, no watermark.",
+      "notes": "Terse 61-word prompt. MiniMax H3 / Hailuo excels at natural coat-hem pendulum physics when appearance is not over-described."
+    },
+    "gemini-omni": {
+      "prompt": "Animate a 6-second e-commerce runway lookbook clip using the reference image. Keep the model's face, hairstyle, tailored olive linen trench coat, cream knit top, and wide-leg trousers identical. Set in a minimalist warm plaster cyclorama studio with pale concrete floor and overhead softbox plus crisp rim light. She walks steadily toward camera and completes one clean quarter-turn pause at center mark so the coat hem swings and settles naturally. Eye-level full-body tracking pullback on a smooth track, 50mm lens. Audio: soft footsteps on concrete, subtle linen rustle, quiet room tone, no music.",
+      "notes": "Google Omni 1.2 Flash works well for rapid merchandiser follow-ups such as 'slow the turn by half a second and hold the back pleat visible'."
+    },
+    "runway-gen4.5": {
+      "prompt": "Preserve the fashion model from the reference image with identical face, hairstyle, and tailored olive linen trench coat over a cream knit top and wide-leg trousers. Minimalist daylight studio with curved warm plaster cyclorama wall and pale poured-concrete floor, large diffused overhead softbox with crisp directional rim light tracing the linen weave. She walks smoothly toward camera for 6 seconds and executes one clean quarter-turn pause at center mark so the coat hem swings naturally. Full-body eye-level tracking pullback on a smooth studio track, 50mm lens, editorial luxury lookbook realism, no logo, no text, no watermark.",
+      "notes": "No native audio; add room tone and footstep foley in post. With Aleph 2.0, swap lighting temperature or cyc wall tone without re-shooting the walk."
+    },
+    "happyhorse-1.0": {
+      "prompt": "6s duration. Keep the model's face and olive linen trench coat identical to the reference image as she walks smoothly toward camera in a warm plaster studio, making a quarter-turn pause while the coat hem swings naturally; eye-level pullback, soft footsteps, no music, no watermark.",
+      "notes": "46 words. Fits HappyHorse 1.1 / 1.0's compact sweet spot while locking face, fabric swing, and clean footstep audio."
+    },
+    "sora-2": {
+      "prompt": "Style: Crisp editorial luxury retail lookbook realism, tactile linen weave, muted warm plaster palette.\nCinematography: Full-body eye-level tracking pullback on a smooth studio track, 50mm lens, overhead diffused softbox with directional rim light.\nActions: - Keep the model's face and tailored olive linen trench coat identical to the reference image.\n- She walks steadily toward camera across pale concrete for four seconds.\n- At center mark she completes one clean quarter-turn pause.\n- The coat hem swings and settles naturally without distortion.\nBackground Sound: Soft leather-sole footsteps on concrete, faint linen rustle, quiet studio room tone, no music.\nDialogue: none.",
+      "notes": "Archival Sora 2 reference. API retired 2026-09-24; translate to kling-4.5 (kling-3.0) or seedance-2.6 (seedance-2.0) for production."
+    }
+  }
+}

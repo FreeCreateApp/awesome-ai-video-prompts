@@ -6,6 +6,8 @@
  * No index, no dependencies, ~130 lines. Good to a few thousand scenes.
  */
 
+import { resolveModelId } from "./models.mjs";
+
 const STOPWORDS = new Set([
   "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "in", "into",
   "is", "it", "of", "on", "or", "that", "the", "to", "with", "without", "this",
@@ -80,7 +82,12 @@ export function searchScenes(query, scenes, options = {}) {
     pool = pool.filter((s) => s.category.toLowerCase() === category.toLowerCase());
   }
   if (model) {
-    pool = pool.filter((s) => Object.prototype.hasOwnProperty.call(s.prompts ?? {}, model));
+    const resolved = resolveModelId(model) ?? model;
+    pool = pool.filter(
+      (s) =>
+        Object.prototype.hasOwnProperty.call(s.prompts ?? {}, model) ||
+        Object.prototype.hasOwnProperty.call(s.prompts ?? {}, resolved),
+    );
   }
 
   const qTokens = tokenize(query);

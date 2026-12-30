@@ -9,6 +9,8 @@
  * Nothing here calls a model. Every rule is deterministic and testable.
  */
 
+import { resolveModelId } from "./models.mjs";
+
 const CONTRADICTIONS = [
   {
     id: "sharp-vs-grain",
@@ -67,7 +69,8 @@ export function countCJK(text) {
  * Returns { modelId, ok, score, issues: [{level, id, message}] }
  */
 export function validatePrompt(prompt, modelId, models, options = {}) {
-  const model = models.find((m) => m.id === modelId);
+  const canonicalId = resolveModelId(modelId, models);
+  const model = canonicalId ? models.find((m) => m.id === canonicalId) : null;
   if (!model) throw new Error(`Unknown model "${modelId}"`);
   if (typeof prompt !== "string" || prompt.trim() === "") {
     throw new Error("Prompt must be a non-empty string");
@@ -177,7 +180,14 @@ export function validatePrompt(prompt, modelId, models, options = {}) {
   const warnings = issues.filter((i) => i.level === "warning").length;
   const score = Math.max(0, 100 - errors * 25 - warnings * 8 - (issues.length - errors - warnings) * 2);
 
-  return { modelId, ok: errors === 0, score, words, issues };
+  return {
+    modelId: model.id,
+    ...(modelId !== model.id ? { requestedModel: modelId } : {}),
+    ok: errors === 0,
+    score,
+    words,
+    issues,
+  };
 }
 
 export function validateAll(scenes, models) {

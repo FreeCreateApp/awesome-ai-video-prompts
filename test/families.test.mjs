@@ -101,3 +101,14 @@ test("unverifiedFamilies: returns only non-vendor entries with notes", () => {
   assert.ok(names.includes("pika"), "pika has no retrievable vendor docs");
   assert.ok(!names.includes("veo"), "veo is vendor-documented");
 });
+
+test("families: extendedFamilies tracks late-2026 studio families (vidu, pixverse)", () => {
+  assert.ok(Array.isArray(registry.extendedFamilies));
+  const vidu = registry.extendedFamilies.find((f) => f.family === "vidu");
+  const pixverse = registry.extendedFamilies.find((f) => f.family === "pixverse");
+  assert.ok(vidu, "vidu present in extendedFamilies");
+  assert.ok(vidu.aliases.includes("vidu-q3-pro"));
+  assert.ok(vidu.aliases.includes("vidu-s3"));
+  assert.ok(pixverse, "pixverse present in extendedFamilies");
+  assert.ok(pixverse.aliases.includes("pixverse-v7"));
+});

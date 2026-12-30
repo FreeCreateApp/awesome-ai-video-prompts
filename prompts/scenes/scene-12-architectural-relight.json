@@ -1,0 +1,54 @@
+{
+  "id": "scene-12-architectural-relight",
+  "title": "Architectural relight — day-to-dusk glass pavilion with slow push-in",
+  "category": "architecture",
+  "useCase": "Real-estate launch reel, architectural visualization, hospitality hero",
+  "difficulty": "intermediate",
+  "anchor": {
+    "subject": "A cantilevered cedar-and-glass modern pavilion beside a still dark reflection pool",
+    "scene": "Coastal pine courtyard with raked gravel path and low travertine retaining walls",
+    "motion": "Late afternoon sunlight transitions smoothly into cobalt blue-hour dusk as warm 2700K recessed interior lights illuminate the cedar ceiling and reflect cleanly across the pool",
+    "mood": "Architectural, serene, high-contrast warmth against cool twilight",
+    "camera": "Steady slow push-in along the gravel axis at waist height, 24mm rectilinear architectural lens, vertical lines kept plumb",
+    "audio": "Distant coastal breeze through pine needles, faint water lap at the pool edge, no music",
+    "light": "Low-angle golden sunlight giving way to cool twilight sky while warm interior architectural lighting comes alive"
+  },
+  "prompts": {
+    "seedance-2.0": {
+      "prompt": "A cantilevered cedar-and-glass modern pavilion stands beside a still dark reflection pool inside a coastal pine courtyard with a raked gravel path and low travertine retaining walls. Over eight seconds, low-angle late afternoon golden sunlight fades smoothly into cool cobalt twilight while warm 2700K recessed interior ceiling lights switch on progressively across the living gallery, casting crisp warm reflections over the dark water. Steady slow push-in along the gravel axis at waist height with a 24mm rectilinear architectural lens, keeping every steel mullion and vertical line strictly plumb. Distant coastal breeze through pine needles, faint water lap at the pool edge, no music. Photorealistic architectural photography, physically accurate glass transparency and water reflection, no people entering frame, no lens flare, no flickering lights, no text, no watermark, no subtitles.",
+      "notes": "Specifying '24mm rectilinear' and 'vertical lines strictly plumb' prevents perspective drift during Seedance 2.6's push-in."
+    },
+    "kling-3.0": {
+      "prompt": "Scene: Coastal pine courtyard with raked gravel path, low travertine retaining walls, and a still dark reflection pool beside a cantilevered cedar-and-glass modern pavilion.\nCharacters: none. Architecture and landscape only.\nAction: Late afternoon golden sunlight fades smoothly into cool cobalt blue-hour dusk while warm 2700K recessed interior ceiling lights switch on progressively and reflect cleanly across the dark pool.\nCamera: Steady slow push-in along the gravel axis at waist height, 24mm rectilinear lens, vertical structural lines kept strictly plumb.\nAudio & Style: Distant coastal breeze through pine needles, faint water lap at the pool edge, no music. Photorealistic architectural visualization, crisp glass and water reflections.\nNegative: no people, no vehicles, no flickering lights, no warped verticals, no lens flare, no text, no watermark, no subtitles.",
+      "notes": "Explicitly setting 'Characters: none' keeps Kling 4.5 / 3.0 from spawning silhouettes behind the glass."
+    },
+    "veo-3.1": {
+      "prompt": "A cantilevered cedar-and-glass modern pavilion stands beside a still dark reflection pool in a coastal pine courtyard bordered by raked gravel and low travertine walls. In one continuous eight-second transition, low-angle golden afternoon light shifts smoothly into cool cobalt twilight as warm 2700K recessed interior lights illuminate the cedar ceiling and reflect sharply across the calm pool. Steady slow push-in along the gravel axis at waist height using a 24mm rectilinear architectural lens with plumb vertical lines, photorealistic architectural cinematography, no people, no flickering lights, no watermark, no subtitles.\n\nDialogue: none.\nAudio: distant coastal breeze through pine needles and a faint water lap against the stone pool edge; no music, no birds.",
+      "notes": "Veo 3.1 handles day-to-dusk exposure transitions smoothly; exclude birds and music explicitly to preserve minimalist stillness."
+    },
+    "wan-2.7": {
+      "prompt": "Entity: A cantilevered cedar-and-glass modern pavilion beside a dark reflection pool, no people, no vehicles.\nScene: Coastal pine courtyard with raked gravel path and low travertine retaining walls transitioning from late afternoon golden sun to cool cobalt blue-hour dusk.\nMotion: Steady slow push-in along the gravel axis at waist height with a 24mm rectilinear lens and plumb vertical lines while warm 2700K recessed interior lights switch on progressively and reflect cleanly in the dark water; avoid warped verticals, no flickering, no watermark.\nSound: Distant coastal breeze through pine needles, faint water lap at the pool edge, no music.",
+      "notes": "Naming the 2700K interior lighting ramp inside Motion ensures Wan 3.0 / 2.7 treats the relight as a temporal event rather than a static dusk frame."
+    },
+    "hailuo-02": {
+      "prompt": "A cantilevered cedar-and-glass pavilion beside a still dark reflection pool in a coastal pine courtyard transitions from golden afternoon sun to cobalt twilight as warm interior lights switch on and reflect sharply on the calm water. Slow waist-height push-in along the gravel path, vertical lines plumb, coastal breeze, no music, no watermark.",
+      "notes": "54 words. MiniMax H3 / Hailuo renders subtle water ripples and specular reflection shifts cleanly when the prompt stays terse."
+    },
+    "gemini-omni": {
+      "prompt": "Generate an 8-second architectural relight sequence of a cantilevered cedar-and-glass pavilion beside a still dark reflection pool in a coastal pine courtyard with raked gravel and low travertine walls. Transition smoothly from low golden afternoon sunlight into cool cobalt blue-hour dusk as warm 2700K recessed interior ceiling lights turn on progressively and reflect clearly across the water. Steady slow push-in along the gravel axis at waist height, 24mm rectilinear lens, vertical lines kept plumb, no people. Audio: distant coastal breeze in pines and faint water lap, no music.",
+      "notes": "Google Omni 1.2 Flash lets architects iterate directly: 'make the twilight deeper cobalt and warm the cedar ceiling reflections by 15 percent'."
+    },
+    "runway-gen4.5": {
+      "prompt": "Re-light and animate a cantilevered cedar-and-glass pavilion beside a still dark reflection pool in a coastal pine courtyard with raked gravel and low travertine walls: shift low golden afternoon sunlight smoothly into cool cobalt twilight as warm 2700K recessed interior ceiling lights turn on progressively and reflect crisply in the calm water. Steady slow push-in along the gravel axis at waist height, 24mm rectilinear architectural lens, vertical lines plumb, photorealistic architectural cinematography, no people, no lens flare, no text, no watermark.",
+      "notes": "Aleph 2.0's 're-light' verb is tailor-made for existing daylight architectural drone or slider plates; add coastal ambience in post."
+    },
+    "happyhorse-1.0": {
+      "prompt": "8s duration. Cantilevered cedar-and-glass pavilion beside a dark reflection pool shifts from golden sun to cobalt dusk as warm interior lights glow across the water; slow waist-height push-in along gravel, plumb verticals, coastal pine breeze audible, no music, no watermark.",
+      "notes": "41 words. Keeps both the light ramp and the push-in legible inside HappyHorse 1.1 / 1.0's compact word band."
+    },
+    "sora-2": {
+      "prompt": "Style: Photorealistic architectural visualization, clean travertine and cedar textures, warm 2700K interior glow against cool cobalt twilight.\nCinematography: Steady slow push-in along the raked gravel axis at waist height, 24mm rectilinear lens, vertical structural lines kept strictly plumb.\nActions: - Low golden afternoon sunlight dims smoothly across the coastal pine courtyard.\n- The sky deepens into cool cobalt blue hour.\n- Warm 2700K recessed ceiling lights illuminate progressively inside the cedar-and-glass pavilion.\n- Crisp warm reflections emerge across the still dark reflection pool.\nBackground Sound: Distant coastal breeze through pine needles, faint water lap at the pool edge, no music.\nDialogue: none.",
+      "notes": "Archival Sora 2 reference. API retired 2026-09-24; translate to veo-3.1 or kling-4.5 (kling-3.0) for live generation."
+    }
+  }
+}

@@ -24,6 +24,8 @@ export const FAMILY_PATTERNS = [
   [/^mochi/i, "mochi"],
   [/^higgsfield/i, "higgsfield"],
   [/^luma/i, "luma"],
+  [/^vidu/i, "vidu"],
+  [/^pixverse/i, "pixverse"],
 ];
 
 export function modelFamily(modelId) {

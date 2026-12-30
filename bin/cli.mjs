@@ -9,21 +9,25 @@
  *   aivp translate <from> <to> <file>  Convert a prompt between model formats
  *   aivp validate <model> <file>       Lint one prompt against a model profile
  *   aivp validate --all                Lint every prompt in the library
+ *   aivp deeplink <model> <prompt|f>   Build a safe FreeCreate Studio deep link
+ *   aivp mcp                           Start zero-dependency read-only MCP server (stdio)
  *   aivp export [--format json|md]     Emit the whole dataset
  *
  *   aivp library [--family X]          Stats for the imported third-party corpus
- *   aivp find <query> [--family X]     Search 600+ imported prompts
+ *   aivp find <query> [--family X]     Search 2500+ imported prompts
  *   aivp get <record-id>               Print one imported record in full
  *   aivp credits [--source X]          Attribution lines for imported records
  *   aivp stats [--json]                Structural statistics per model family
  *   aivp families [--unverified]       Capability registry for imported families
  *   aivp inspect <record-id>           Prompt anatomy for one imported record
  */
-import { readFileSync } from "node:fs";
-import { loadModels, loadScenes } from "../src/models.mjs";
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { loadModels, loadScenes, resolveModelId } from "../src/models.mjs";
 import { searchScenes } from "../src/search.mjs";
 import { translate } from "../src/translate.mjs";
 import { validatePrompt, validateAll } from "../src/validate.mjs";
+import { buildStudioDeeplink } from "../src/deeplink.mjs";
+import { startMcpServer } from "../src/mcp-server.mjs";
 import {
   loadLibrary,
   libraryIndex,
@@ -53,7 +57,8 @@ function has(name) {
 /** Positional args with every `--flag value` pair removed. */
 const VALUE_FLAGS = new Set([
   "model", "limit", "category", "format", "kind", "out",
-  "family", "source", "language", "tier",
+  "family", "source", "language", "tier", "min",
+  "surface", "utm-source", "utm-medium", "utm-campaign",
 ]);
 function positionals() {
   const out = [];
@@ -74,6 +79,20 @@ function readInput(file) {
   return readFileSync(file, "utf8");
 }
 
+function readPromptOrFile(args) {
+  if (args.length === 0 || (args.length === 1 && args[0] === "-")) {
+    return readFileSync(0, "utf8");
+  }
+  if (args.length === 1 && existsSync(args[0])) {
+    try {
+      if (statSync(args[0]).isFile()) return readFileSync(args[0], "utf8");
+    } catch {
+      // fall through to inline text
+    }
+  }
+  return args.join(" ");
+}
+
 function json(value) {
   process.stdout.write(`${JSON.stringify(value, null, 2)}\n`);
 }
@@ -83,7 +102,8 @@ const scenes = loadScenes();
 
 const COMMANDS = {
   list() {
-    const modelFilter = flag("model");
+    const rawModel = flag("model");
+    const modelFilter = rawModel ? (resolveModelId(rawModel, models) ?? rawModel) : undefined;
     for (const scene of scenes) {
       const covered = Object.keys(scene.prompts ?? {});
       if (modelFilter && !covered.includes(modelFilter)) continue;
@@ -103,10 +123,11 @@ const COMMANDS = {
     if (!id) throw new Error("Usage: aivp show <scene-id> [--model <model-id>] [--notes]");
     const scene = scenes.find((s) => s.id === id || s.id.endsWith(id));
     if (!scene) throw new Error(`No scene matching "${id}"`);
-    const modelId = flag("model");
-    if (modelId) {
+    const rawModel = flag("model");
+    if (rawModel) {
+      const modelId = resolveModelId(rawModel, models) ?? rawModel;
       const entry = scene.prompts?.[modelId];
-      if (!entry) throw new Error(`Scene "${scene.id}" has no prompt for "${modelId}"`);
+      if (!entry) throw new Error(`Scene "${scene.id}" has no prompt for "${rawModel}"`);
       process.stdout.write(`${entry.prompt.trim()}\n`);
       if (entry.notes && has("notes")) process.stdout.write(`\n# ${entry.notes}\n`);
       return;
@@ -117,10 +138,11 @@ const COMMANDS = {
   search() {
     const query = positionals().join(" ");
     if (!query) throw new Error("Usage: aivp search <query> [--limit N] [--category c] [--model m]");
+    const rawModel = flag("model");
     const results = searchScenes(query, scenes, {
       limit: Number(flag("limit", 10)),
       category: flag("category"),
-      model: flag("model"),
+      model: rawModel ? (resolveModelId(rawModel, models) ?? rawModel) : undefined,
     });
     if (results.length === 0) {
       process.stdout.write("No matches.\n");
@@ -134,6 +156,10 @@ const COMMANDS = {
   models() {
     const active = has("active");
     const list = active ? models.filter((m) => m.status === "active") : models;
+    if (has("json")) {
+      json(list);
+      return;
+    }
     for (const m of list) {
       const audio = m.nativeAudio ? "audio" : "silent";
       process.stdout.write(`${m.id.padEnd(18)} ${m.status.padEnd(9)} ${String(m.format).padEnd(15)} ${audio.padEnd(7)} ${m.name}\n`);
@@ -154,7 +180,7 @@ const COMMANDS = {
       process.stdout.write("\n");
       for (const w of result.warnings) process.stdout.write(`# ${w}\n`);
     }
-    process.stderr.write(`\n[${from} → ${to}] deterministic=${result.deterministic}\n`);
+    process.stderr.write(`\n[${result.from} → ${result.to}] deterministic=${result.deterministic}\n`);
   },
 
   validate() {
@@ -194,6 +220,33 @@ const COMMANDS = {
       process.stdout.write(`  ${i.level.toUpperCase().padEnd(7)} ${i.id}: ${i.message}\n`);
     }
     if (!result.ok) process.exitCode = 1;
+  },
+
+  deeplink() {
+    const [model, ...rest] = positionals();
+    if (!model) {
+      throw new Error(
+        "Usage: aivp deeplink <model> <prompt-or-file|-> [--surface video|image|sticker|motion] [--json]",
+      );
+    }
+    const prompt = readPromptOrFile(rest);
+    const result = buildStudioDeeplink({
+      model,
+      prompt,
+      surface: flag("surface", "video"),
+      utmSource: flag("utm-source"),
+      utmMedium: flag("utm-medium"),
+      utmCampaign: flag("utm-campaign"),
+    });
+    if (has("json")) {
+      json(result);
+      return;
+    }
+    process.stdout.write(`${result.url}\n`);
+  },
+
+  mcp() {
+    startMcpServer();
   },
 
   export() {

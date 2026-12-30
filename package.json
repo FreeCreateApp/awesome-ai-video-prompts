@@ -1,7 +1,7 @@
 {
   "name": "awesome-ai-video-prompts",
-  "version": "1.0.0",
-  "description": "Cross-model AI video prompt library: 10 scenes × 8 models, prompt compiler, translator and validator. Zero dependencies.",
+  "version": "2.0.0",
+  "description": "Cross-model AI video prompt library (108 curated + 2,509 imported prompts), translator, linter, and zero-dependency read-only MCP server for Claude Desktop, Cursor, and VS Code.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://freecreate.app",
@@ -17,11 +17,14 @@
     "attribution",
     "awesome-list",
     "dataset",
+    "freecreate",
     "gemini-omni",
     "hailuo",
     "image-to-video",
     "kling",
     "llm",
+    "mcp",
+    "model-context-protocol",
     "prompt-engineering",
     "prompt-library",
     "runway",
@@ -31,6 +34,7 @@
     "veo",
     "wan"
   ],
+  "dependencies": {},
   "bin": {
     "aivp": "./bin/cli.mjs"
   },

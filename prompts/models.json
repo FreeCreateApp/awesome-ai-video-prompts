@@ -1,21 +1,33 @@
 {
   "$schema": "./models.schema.json",
-  "updated": "2026-10-19",
+  "updated": "2026-12-30",
   "note": "Capabilities are vendor-documented and date-stamped. Always verify against the provider's current docs before shipping. See each entry's `sources`.",
   "models": [
     {
       "id": "seedance-2.0",
-      "name": "Seedance 2.0",
+      "name": "Seedance 2.6 / 2.0",
+      "latestVersion": "2.6",
+      "aliases": ["seedance-2.6", "seedance-2.5", "seedance"],
+      "freecreateSlug": "seedance-2-6",
+      "freecreateUrl": "https://freecreate.app/models/seedance-2-6",
       "vendor": "ByteDance / Volcano Engine",
       "status": "active",
       "format": "prose-8e",
       "nativeAudio": true,
       "audioMode": "always-on by default",
-      "durations": "4–15 s (2.0 series), up to 30 s on 2.5",
-      "resolutions": "480p / 720p / 1080p / 4K (2.0), 480p / 720p / 1080p (2.5)",
+      "durations": "4–15 s (2.0 series), up to 30 s on 2.5 / 2.6",
+      "resolutions": "480p / 720p / 1080p / 4K",
       "aspectRatios": ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
-      "strengths": ["multimodal reference (images + video + audio)", "multi-shot narration", "Chinese and English", "dialogue in double quotes"],
-      "weaknesses": ["long prose gets unstable", "reference prompts need explicit subject labels"],
+      "strengths": [
+        "multimodal reference (images + video + audio)",
+        "multi-shot narration",
+        "Chinese and English",
+        "dialogue in double quotes"
+      ],
+      "weaknesses": [
+        "long prose gets unstable",
+        "reference prompts need explicit subject labels"
+      ],
       "promptLanguage": ["en", "zh"],
       "labels": ["Subject", "Action", "Scene", "Light", "Camera", "Style", "Quality", "Negative"],
       "sources": [
@@ -25,7 +37,11 @@
     },
     {
       "id": "kling-3.0",
-      "name": "Kling 3.0",
+      "name": "Kling 4.5 / 3.0",
+      "latestVersion": "4.5",
+      "aliases": ["kling-4.5", "kling-4.0", "kling-v3", "kling-v3-motion-control", "kling"],
+      "freecreateSlug": "kling-4-5",
+      "freecreateUrl": "https://freecreate.app/models/kling-4-5",
       "vendor": "Kuaishou",
       "status": "active",
       "format": "labeled-blocks",
@@ -34,8 +50,16 @@
       "durations": "3–15 s per generation, storyboard chaining up to ~2 min",
       "resolutions": "720p / 1080p / 4K tiers",
       "aspectRatios": ["16:9", "9:16", "1:1"],
-      "strengths": ["Chinese semantics", "character-directed speech", "motion control / reference video", "negative prompt support"],
-      "weaknesses": ["labeled blocks required; flat prose loses structure", "frequent face drift in multi-person shots"],
+      "strengths": [
+        "Chinese semantics",
+        "character-directed speech",
+        "motion control / reference video",
+        "negative prompt support"
+      ],
+      "weaknesses": [
+        "labeled blocks required; flat prose loses structure",
+        "frequent face drift in multi-person shots"
+      ],
       "promptLanguage": ["zh", "en"],
       "labels": ["Scene", "Characters", "Action", "Camera", "Audio & Style", "Negative"],
       "sources": [
@@ -46,6 +70,10 @@
     {
       "id": "veo-3.1",
       "name": "Veo 3.1",
+      "latestVersion": "3.1",
+      "aliases": ["veo-3-1", "veo-3.1-lite", "veo"],
+      "freecreateSlug": "veo-3-1",
+      "freecreateUrl": "https://freecreate.app/models/veo-3-1",
       "vendor": "Google DeepMind",
       "status": "active",
       "format": "prose-audio",
@@ -54,8 +82,17 @@
       "durations": "4 / 6 / 8 s per clip; +7 s per extension, up to ~148 s",
       "resolutions": "720p default, 1080p, 4K (8 s only)",
       "aspectRatios": ["16:9", "9:16"],
-      "strengths": ["dialogue + SFX + ambience in one pass", "multi-person conversation", "scene extension", "last-frame control"],
-      "weaknesses": ["no documented negative-prompt parameter", "8 s cap per segment unless extended", "4K costs latency"],
+      "strengths": [
+        "dialogue + SFX + ambience in one pass",
+        "multi-person conversation",
+        "scene extension",
+        "last-frame control"
+      ],
+      "weaknesses": [
+        "no documented negative-prompt parameter",
+        "8 s cap per segment unless extended",
+        "4K costs latency"
+      ],
       "promptLanguage": ["en"],
       "labels": ["Subject", "Action", "Style", "Camera", "Dialogue", "Audio"],
       "sources": [
@@ -65,17 +102,29 @@
     },
     {
       "id": "wan-2.7",
-      "name": "Wan 2.7",
+      "name": "Wan 3.0 / 2.7",
+      "latestVersion": "3.0",
+      "aliases": ["wan-3.0", "wan-3-0", "wan"],
+      "freecreateSlug": "wan-3-0",
+      "freecreateUrl": "https://freecreate.app/models/wan-3-0",
       "vendor": "Alibaba Cloud Model Studio",
       "status": "active",
       "format": "four-block",
       "nativeAudio": true,
       "audioMode": "auto BGM/SFX, or supply audio_url",
-      "durations": "2–15 s (default 5 s)",
+      "durations": "2–15 s (2.7), up to 30 s on 3.0",
       "resolutions": "720P / 1080P (default 1080P)",
       "aspectRatios": ["16:9", "9:16", "1:1", "4:3", "3:4"],
-      "strengths": ["digital-human lip-sync", "audio_url conditioning", "negative_prompt parameter", "multi-shot via natural language timestamps"],
-      "weaknesses": ["no separate dialogue parameter", "prompt_extend rewrites short prompts (adds latency)"],
+      "strengths": [
+        "digital-human lip-sync",
+        "audio_url conditioning",
+        "negative_prompt parameter",
+        "multi-shot via natural language timestamps"
+      ],
+      "weaknesses": [
+        "no separate dialogue parameter",
+        "prompt_extend rewrites short prompts (adds latency)"
+      ],
       "promptLanguage": ["zh", "en"],
       "labels": ["Entity", "Scene", "Motion", "Sound"],
       "sources": [
@@ -84,26 +133,42 @@
     },
     {
       "id": "hailuo-02",
-      "name": "MiniMax Hailuo / H3",
+      "name": "MiniMax H3 / Hailuo 2.3",
+      "latestVersion": "H3",
+      "aliases": ["minimax-h3", "hailuo-2.3", "minimax"],
+      "freecreateSlug": "minimax-h3",
+      "freecreateUrl": "https://freecreate.app/models/minimax-h3",
       "vendor": "MiniMax",
       "status": "active",
       "format": "terse-prose",
       "nativeAudio": true,
       "audioMode": "native audio on H3 Max; audio reference on H3",
-      "durations": "6–10 s typical",
-      "resolutions": "480p / 768p / 1080p depending on tier",
+      "durations": "4–15 s (H3 / H3 Max)",
+      "resolutions": "480p / 768p / 1080p / 2K depending on tier",
       "aspectRatios": ["16:9", "9:16", "1:1"],
-      "strengths": ["physics simulation (fluid, fire, cloth, gravity)", "handles fast action without morphing", "short prompts win"],
-      "weaknesses": ["padded prompts degrade output", "limited long-form narrative"],
+      "strengths": [
+        "physics simulation (fluid, fire, cloth, gravity)",
+        "handles fast action without morphing",
+        "short prompts win"
+      ],
+      "weaknesses": [
+        "padded prompts degrade output",
+        "limited long-form narrative"
+      ],
       "promptLanguage": ["en", "zh"],
       "labels": [],
       "sources": [
+        "https://platform.minimax.io/docs/guides/video-generation",
         "https://docs.dev.runwayml.com/guides/models/"
       ]
     },
     {
       "id": "gemini-omni",
-      "name": "Gemini Omni Flash 1.1",
+      "name": "Google Omni 1.2 Flash",
+      "latestVersion": "1.2 Flash",
+      "aliases": ["omni-1.2-flash", "omni-1-2-flash", "omni-flash"],
+      "freecreateSlug": "omni-1-2-flash",
+      "freecreateUrl": "https://freecreate.app/models/omni-1-2-flash",
       "vendor": "Google",
       "status": "active",
       "format": "instruction",
@@ -112,8 +177,16 @@
       "durations": "short-form (provider-defined)",
       "resolutions": "provider-defined",
       "aspectRatios": ["16:9", "9:16", "1:1"],
-      "strengths": ["iterative editing", "in-image text rendering", "cross-modal instruction following", "conversational refinement"],
-      "weaknesses": ["newest surface; capability matrix shifts between releases", "less community prompt lore than Kling/Veo"],
+      "strengths": [
+        "iterative editing",
+        "in-image text rendering",
+        "cross-modal instruction following",
+        "conversational refinement"
+      ],
+      "weaknesses": [
+        "newest surface; capability matrix shifts between releases",
+        "less community prompt lore than Kling/Veo"
+      ],
       "promptLanguage": ["en"],
       "labels": [],
       "sources": [
@@ -124,6 +197,10 @@
     {
       "id": "runway-gen4.5",
       "name": "Runway Gen-4.5 / Aleph 2.0",
+      "latestVersion": "Gen-4.5",
+      "aliases": ["runway", "aleph-2.0"],
+      "freecreateSlug": "omni-flash",
+      "freecreateUrl": "https://freecreate.app/video",
       "vendor": "Runway",
       "status": "active",
       "format": "prose-edit",
@@ -132,8 +209,15 @@
       "durations": "5–10 s per clip, extendable",
       "resolutions": "720p / 1080p",
       "aspectRatios": ["16:9", "9:16", "1:1"],
-      "strengths": ["video-to-video editing verbs: add / remove / change / replace / re-light / re-style", "camera control", "consistent characters"],
-      "weaknesses": ["no native audio", "editing verbs only apply to Aleph, not Gen-4 text-to-video"],
+      "strengths": [
+        "video-to-video editing verbs: add / remove / change / replace / re-light / re-style",
+        "camera control",
+        "consistent characters"
+      ],
+      "weaknesses": [
+        "no native audio",
+        "editing verbs only apply to Aleph, not Gen-4 text-to-video"
+      ],
       "promptLanguage": ["en"],
       "labels": [],
       "sources": [
@@ -142,7 +226,11 @@
     },
     {
       "id": "happyhorse-1.0",
-      "name": "HappyHorse 1.0",
+      "name": "HappyHorse 1.1 / 1.0",
+      "latestVersion": "1.1",
+      "aliases": ["happyhorse-1.1", "happyhorse-1-1", "happyhorse"],
+      "freecreateSlug": "happyhorse-1-1",
+      "freecreateUrl": "https://freecreate.app/models/happyhorse-1-1",
       "vendor": "HappyHorse",
       "status": "active",
       "format": "compact-prose",
@@ -151,8 +239,15 @@
       "durations": "3–15 s (default 5 s)",
       "resolutions": "720p / 1080p",
       "aspectRatios": ["16:9", "9:16", "1:1"],
-      "strengths": ["compact 30–55 word prompts", "ASMR / sound-led shorts", "cheap iteration for social formats"],
-      "weaknesses": ["long prompts dilute the subject", "weak on complex multi-character blocking"],
+      "strengths": [
+        "compact 30–55 word prompts",
+        "ASMR / sound-led shorts",
+        "fast iteration for social formats"
+      ],
+      "weaknesses": [
+        "long prompts dilute the subject",
+        "weak on complex multi-character blocking"
+      ],
       "promptLanguage": ["en", "zh"],
       "labels": [],
       "sources": [
@@ -162,6 +257,10 @@
     {
       "id": "sora-2",
       "name": "Sora 2 / Sora 2 Pro",
+      "latestVersion": "2 (retired)",
+      "aliases": ["sora", "sora-2-pro"],
+      "freecreateSlug": "veo-3-1",
+      "freecreateUrl": "https://freecreate.app/models/veo-3-1",
       "vendor": "OpenAI",
       "status": "retired",
       "retiredOn": "2026-09-24",
@@ -171,13 +270,20 @@
       "durations": "4 / 8 / 12 s, up to 20 s; extensions to 120 s",
       "resolutions": "1280x720, 1920x1080, 1080x1920",
       "aspectRatios": ["16:9", "9:16"],
-      "strengths": ["physical realism", "cinematic look", "style block + beat-separated actions"],
-      "weaknesses": ["API shut down 2026-09-24 with no one-to-one replacement", "prompts now need migration"],
+      "strengths": [
+        "physical realism",
+        "cinematic look",
+        "style block + beat-separated actions"
+      ],
+      "weaknesses": [
+        "API shut down 2026-09-24 with no one-to-one replacement",
+        "prompts now need migration"
+      ],
       "promptLanguage": ["en"],
       "labels": ["Style", "Cinematography", "Actions", "Background Sound", "Dialogue"],
       "migration": {
-        "recommendedTargets": ["veo-3.1", "kling-3.0", "seedance-2.0"],
-        "note": "Sora 2's layered Style/Cinematography/Actions structure maps most cleanly onto Veo 3.1 prose + audio, then Kling 3.0 blocks."
+        "recommendedTargets": ["veo-3.1", "kling-3.0", "seedance-2.0", "wan-2.7"],
+        "note": "Sora 2's layered Style/Cinematography/Actions structure maps most cleanly onto Veo 3.1 prose + audio, Kling 4.5 (kling-3.0) blocks, Seedance 2.6 (seedance-2.0) prose, or Wan 3.0 (wan-2.7) four-block."
       },
       "sources": [
         "https://developers.openai.com/api/docs/guides/video-generation"

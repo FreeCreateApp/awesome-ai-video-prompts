@@ -1,9 +1,20 @@
 /**
  * Public API surface.
  *
- *   import { search, translate, validate, models, scenes } from "awesome-ai-video-prompts";
+ *   import {
+ *     search, translate, validate, models, scenes,
+ *     resolveModelId, buildStudioDeeplink, fetchLiveCatalog, createMcpHandler,
+ *   } from "awesome-ai-video-prompts";
  */
-import { loadModels, loadScenes, getModel, activeModels, retiredModels } from "./models.mjs";
+import {
+  loadModels,
+  loadModelsRegistry,
+  loadScenes,
+  getModel,
+  resolveModelId,
+  activeModels,
+  retiredModels,
+} from "./models.mjs";
 import { searchScenes } from "./search.mjs";
 import { translate } from "./translate.mjs";
 import { validatePrompt, validateAll, countWords, countCJK } from "./validate.mjs";
@@ -20,6 +31,20 @@ import {
   unverifiedFamilies,
 } from "./library.mjs";
 import { analyzePrompt } from "./analyze.mjs";
+import {
+  buildStudioDeeplink,
+  fetchLiveCatalog,
+  resolveStudioModelSlug,
+  ALLOWED_STUDIO_SLUGS,
+  STUDIO_SURFACES,
+} from "./deeplink.mjs";
+import {
+  createMcpHandler,
+  startMcpServer,
+  attachStdioTransport,
+  MCP_TOOLS,
+  MCP_RESOURCES,
+} from "./mcp-server.mjs";
 
 export const models = loadModels();
 export const scenes = loadScenes();
@@ -36,7 +61,8 @@ export function getScene(id) {
 
 export function promptFor(sceneId, modelId) {
   const scene = getScene(sceneId);
-  const entry = scene.prompts?.[modelId];
+  const canonical = resolveModelId(modelId, models) ?? modelId;
+  const entry = scene.prompts?.[canonical];
   if (!entry) throw new Error(`Scene "${sceneId}" has no prompt for "${modelId}"`);
   return entry;
 }
@@ -60,8 +86,33 @@ export {
   unverifiedFamilies,
 };
 
-export { translate, validateAll, countWords, countCJK, getModel, activeModels, retiredModels };
+// --- core registry, translator, validator ---
+export {
+  translate,
+  validateAll,
+  countWords,
+  countCJK,
+  loadModelsRegistry,
+  getModel,
+  resolveModelId,
+  activeModels,
+  retiredModels,
+};
 export { parseLabeled, parseFourBlock, extractSemantics, renderFor } from "./translate.mjs";
+
+// --- FreeCreate Studio deep-links & zero-dep MCP server ---
+export {
+  buildStudioDeeplink,
+  fetchLiveCatalog,
+  resolveStudioModelSlug,
+  ALLOWED_STUDIO_SLUGS,
+  STUDIO_SURFACES,
+  createMcpHandler,
+  startMcpServer,
+  attachStdioTransport,
+  MCP_TOOLS,
+  MCP_RESOURCES,
+};
 
 export default {
   models,
@@ -72,6 +123,11 @@ export default {
   validate,
   translate,
   validateAll,
+  resolveModelId,
+  buildStudioDeeplink,
+  fetchLiveCatalog,
+  createMcpHandler,
+  startMcpServer,
   searchLibrary,
   libraryRecord,
   libraryIndex,

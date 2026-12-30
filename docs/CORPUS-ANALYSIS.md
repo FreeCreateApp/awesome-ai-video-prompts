@@ -34,18 +34,18 @@ output carries an audio track.
 
 | Family | Records | Native audio | Verification | Note |
 |---|---:|---|---|---|
-| seedance | 1096 | yes | vendor-documented | Seedance 2.5 raises the ceiling to 30 s and accepts up to 30 images / 10 videos / 10 audio clips as references. |
-| minimax | 722 | unknown | vendor-documented | The vendor page documents audio as an *input* reference (up to 3 clips, ≤15 s total). It does not state whether generated output carries an audio track, so `nativeAudio:  |
-| wan | 213 | yes | vendor-documented | 3.0 and 3.0 Prime list built-in audio. 2.7 accepts an `audio_url` to replace generated sound. |
-| happyhorse | 100 | yes | vendor-documented | Corpus median is 35 words, the shortest of any family. Audio is listed as built-in. |
-| kling | 94 | yes | vendor-documented | Kling 3.0 Standard / Pro / 4K are documented. `kling-4.0` appears in 12 imported prompts from a third-party collection but is NOT listed on the vendor model page consulte |
+| seedance | 1096 | yes | vendor-documented | Seedance 2.6 / 2.5 raises the ceiling to 30 s and accepts multi-asset image, video, and audio references. |
+| minimax | 722 | unknown | vendor-documented | The vendor page documents audio as an *input* reference (up to 3 clips, ≤15 s total). It does not state whether generated output carries an audio track across every tier, |
+| wan | 213 | yes | vendor-documented | Wan 3.0 and 3.0 Prime ship built-in audio. Wan 2.7 accepts an `audio_url` to replace generated sound. |
+| happyhorse | 100 | yes | vendor-documented | Corpus median is 35 words, the shortest of any family. Audio is built-in and triggered by explicit sound cues. |
+| kling | 94 | yes | vendor-documented | Kling 3.0 / 4.5 Standard / Pro / 4K and motion-control surfaces are active. Earlier imported records labeled `kling-4.0` (12 prompts) were NOT listed on the vendor model  |
 | sora | 83 | yes | vendor-documented | The Videos API shut down on 2026-09-24 with no one-to-one replacement. These prompts are archival. |
 | veo | 67 | yes | vendor-documented | Audio is generated on every request; there is no documented negative-prompt parameter. |
-| runway | 24 | no | vendor-documented | Aleph adds edit verbs (add / remove / change / replace / re-light / re-style); Gen-4 is text-to-video. No native audio. |
+| runway | 24 | no | vendor-documented | Aleph adds edit verbs (add / remove / change / replace / re-light / re-style); Gen-4.5 handles text/image-to-video. No native audio. |
 | hunyuan | 22 | no | vendor-documented | The base model generates no audio. HunyuanVideo-Avatar is audio-*driven* (audio in, not out) — a different variant, not a capability of the base model. |
 | jimeng | 22 | yes | third-party-only | No vendor documentation was retrievable on 2026-10-20. Every claim in the corpus about this family is third-party. |
 | pika | 22 | no | third-party-only | The vendor docs endpoint did not respond on 2026-10-20. The corpus's 91% negative-constraint rate reflects the `no morphing` convention, not a vendor requirement. |
-| gemini-omni | 9 | yes | vendor-documented | Accepted as an instruction-style, iterable surface. |
+| gemini-omni | 9 | yes | vendor-documented | Instruction-style multimodal surface suited for iterative generation and refinement. |
 | higgsfield | 9 | no | third-party-only | The product site describes Genjutsu as motion transfer and object swapping but publishes no per-model duration or audio spec. |
 | cogvideox | 8 | no | vendor-documented | Frame counts follow 16N+1 (1.5) or 8N+1 (2B/5B). No audio generation is documented. |
 | ltx-video | 8 | unknown | vendor-documented | Audio belongs to LTX-2, not the earlier LTX-Video releases. The repository describes LTX-2 as the audio-video model; do not assume the 13B long-shot build generates sound |

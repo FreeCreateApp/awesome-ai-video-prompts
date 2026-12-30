@@ -12,6 +12,7 @@
  */
 
 import { countWords } from "./validate.mjs";
+import { resolveModelId } from "./models.mjs";
 
 const FIELD_ALIASES = {
   style: ["style", "visual style", "look", "grade", "aesthetic"],
@@ -73,7 +74,8 @@ export function parseFourBlock(prompt) {
 }
 
 export function extractSemantics(prompt, sourceModel, models) {
-  const model = models.find((m) => m.id === sourceModel);
+  const canonicalSource = resolveModelId(sourceModel, models) ?? sourceModel;
+  const model = models.find((m) => m.id === canonicalSource);
   const warnings = [];
 
   let fields;
@@ -294,17 +296,21 @@ function finish(text, missing, notes) {
 }
 
 export function translate({ prompt, from, to }, models) {
-  const source = models.find((m) => m.id === from);
-  const target = models.find((m) => m.id === to);
+  const canonicalFrom = resolveModelId(from, models);
+  const canonicalTo = resolveModelId(to, models);
+  const source = canonicalFrom ? models.find((m) => m.id === canonicalFrom) : null;
+  const target = canonicalTo ? models.find((m) => m.id === canonicalTo) : null;
   if (!source) throw new Error(`Unknown source model "${from}"`);
   if (!target) throw new Error(`Unknown target model "${to}"`);
 
-  const { fields, warnings } = extractSemantics(prompt, from, models);
+  const { fields, warnings } = extractSemantics(prompt, source.id, models);
 
   if (fields.raw) {
     return {
-      from,
-      to,
+      from: source.id,
+      to: target.id,
+      ...(from !== source.id ? { requestedFrom: from } : {}),
+      ...(to !== target.id ? { requestedTo: to } : {}),
       prompt: fields.raw,
       fields,
       warnings: [...warnings, "No structural mapping was possible; the source text is returned unchanged."],
@@ -327,8 +333,10 @@ export function translate({ prompt, from, to }, models) {
   }
 
   return {
-    from,
-    to,
+    from: source.id,
+    to: target.id,
+    ...(from !== source.id ? { requestedFrom: from } : {}),
+    ...(to !== target.id ? { requestedTo: to } : {}),
     prompt: rendered,
     fields,
     warnings: allWarnings,

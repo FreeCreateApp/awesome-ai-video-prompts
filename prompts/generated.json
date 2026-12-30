@@ -1,60 +1,68 @@
 {
   "schemaVersion": 1,
-  "sourceDigest": "f76d6b8462e2336c",
+  "sourceDigest": "a2ab0d259fda0155",
   "counts": {
-    "scenes": 10,
+    "scenes": 12,
     "models": 9,
-    "prompts": 90
+    "prompts": 108
   },
   "coverage": {
     "seedance-2.0": {
       "status": "active",
-      "scenes": 10
+      "scenes": 12
     },
     "kling-3.0": {
       "status": "active",
-      "scenes": 10
+      "scenes": 12
     },
     "veo-3.1": {
       "status": "active",
-      "scenes": 10
+      "scenes": 12
     },
     "wan-2.7": {
       "status": "active",
-      "scenes": 10
+      "scenes": 12
     },
     "hailuo-02": {
       "status": "active",
-      "scenes": 10
+      "scenes": 12
     },
     "gemini-omni": {
       "status": "active",
-      "scenes": 10
+      "scenes": 12
     },
     "runway-gen4.5": {
       "status": "active",
-      "scenes": 10
+      "scenes": 12
     },
     "happyhorse-1.0": {
       "status": "active",
-      "scenes": 10
+      "scenes": 12
     },
     "sora-2": {
       "status": "retired",
-      "scenes": 10
+      "scenes": 12
     }
   },
   "models": [
     {
       "id": "seedance-2.0",
-      "name": "Seedance 2.0",
+      "name": "Seedance 2.6 / 2.0",
+      "latestVersion": "2.6",
+      "aliases": [
+        "seedance-2.6",
+        "seedance-2.5",
+        "seedance"
+      ],
+      "freecreateSlug": "seedance-2-6",
+      "freecreateUrl": "https://freecreate.app/models/seedance-2-6",
       "vendor": "ByteDance / Volcano Engine",
       "status": "active",
       "format": "prose-8e",
       "nativeAudio": true,
       "audioMode": "always-on by default",
-      "durations": "4–15 s (2.0 series), up to 30 s on 2.5",
-      "resolutions": "480p / 720p / 1080p / 4K (2.0), 480p / 720p / 1080p (2.5)",
+      "durations": "4–15 s (2.0 series), up to 30 s on 2.5 / 2.6",
+      "resolutions": "480p / 720p / 1080p / 4K",
       "aspectRatios": [
         "16:9",
         "9:16",
@@ -94,7 +102,17 @@
     },
     {
       "id": "kling-3.0",
-      "name": "Kling 3.0",
+      "name": "Kling 4.5 / 3.0",
+      "latestVersion": "4.5",
+      "aliases": [
+        "kling-4.5",
+        "kling-4.0",
+        "kling-v3",
+        "kling-v3-motion-control",
+        "kling"
+      ],
+      "freecreateSlug": "kling-4-5",
+      "freecreateUrl": "https://freecreate.app/models/kling-4-5",
       "vendor": "Kuaishou",
       "status": "active",
       "format": "labeled-blocks",
@@ -137,6 +155,14 @@
     {
       "id": "veo-3.1",
       "name": "Veo 3.1",
+      "latestVersion": "3.1",
+      "aliases": [
+        "veo-3-1",
+        "veo-3.1-lite",
+        "veo"
+      ],
+      "freecreateSlug": "veo-3-1",
+      "freecreateUrl": "https://freecreate.app/models/veo-3-1",
       "vendor": "Google DeepMind",
       "status": "active",
       "format": "prose-audio",
@@ -177,13 +203,21 @@
     },
     {
       "id": "wan-2.7",
-      "name": "Wan 2.7",
+      "name": "Wan 3.0 / 2.7",
+      "latestVersion": "3.0",
+      "aliases": [
+        "wan-3.0",
+        "wan-3-0",
+        "wan"
+      ],
+      "freecreateSlug": "wan-3-0",
+      "freecreateUrl": "https://freecreate.app/models/wan-3-0",
       "vendor": "Alibaba Cloud Model Studio",
       "status": "active",
       "format": "four-block",
       "nativeAudio": true,
       "audioMode": "auto BGM/SFX, or supply audio_url",
-      "durations": "2–15 s (default 5 s)",
+      "durations": "2–15 s (2.7), up to 30 s on 3.0",
       "resolutions": "720P / 1080P (default 1080P)",
       "aspectRatios": [
         "16:9",
@@ -218,14 +252,22 @@
     },
     {
       "id": "hailuo-02",
-      "name": "MiniMax Hailuo / H3",
+      "name": "MiniMax H3 / Hailuo 2.3",
+      "latestVersion": "H3",
+      "aliases": [
+        "minimax-h3",
+        "hailuo-2.3",
+        "minimax"
+      ],
+      "freecreateSlug": "minimax-h3",
+      "freecreateUrl": "https://freecreate.app/models/minimax-h3",
       "vendor": "MiniMax",
       "status": "active",
       "format": "terse-prose",
       "nativeAudio": true,
       "audioMode": "native audio on H3 Max; audio reference on H3",
-      "durations": "6–10 s typical",
-      "resolutions": "480p / 768p / 1080p depending on tier",
+      "durations": "4–15 s (H3 / H3 Max)",
+      "resolutions": "480p / 768p / 1080p / 2K depending on tier",
       "aspectRatios": [
         "16:9",
         "9:16",
@@ -246,12 +288,21 @@
       ],
       "labels": [],
       "sources": [
+        "https://platform.minimax.io/docs/guides/video-generation",
         "https://docs.dev.runwayml.com/guides/models/"
       ]
     },
     {
       "id": "gemini-omni",
-      "name": "Gemini Omni Flash 1.1",
+      "name": "Google Omni 1.2 Flash",
+      "latestVersion": "1.2 Flash",
+      "aliases": [
+        "omni-1.2-flash",
+        "omni-1-2-flash",
+        "omni-flash"
+      ],
+      "freecreateSlug": "omni-1-2-flash",
+      "freecreateUrl": "https://freecreate.app/models/omni-1-2-flash",
       "vendor": "Google",
       "status": "active",
       "format": "instruction",
@@ -286,6 +337,13 @@
     {
       "id": "runway-gen4.5",
       "name": "Runway Gen-4.5 / Aleph 2.0",
+      "latestVersion": "Gen-4.5",
+      "aliases": [
+        "runway",
+        "aleph-2.0"
+      ],
+      "freecreateSlug": "omni-flash",
+      "freecreateUrl": "https://freecreate.app/video",
       "vendor": "Runway",
       "status": "active",
       "format": "prose-edit",
@@ -317,7 +375,15 @@
     },
     {
       "id": "happyhorse-1.0",
-      "name": "HappyHorse 1.0",
+      "name": "HappyHorse 1.1 / 1.0",
+      "latestVersion": "1.1",
+      "aliases": [
+        "happyhorse-1.1",
+        "happyhorse-1-1",
+        "happyhorse"
+      ],
+      "freecreateSlug": "happyhorse-1-1",
+      "freecreateUrl": "https://freecreate.app/models/happyhorse-1-1",
       "vendor": "HappyHorse",
       "status": "active",
       "format": "compact-prose",
@@ -333,7 +399,7 @@
       "strengths": [
         "compact 30–55 word prompts",
         "ASMR / sound-led shorts",
-        "cheap iteration for social formats"
+        "fast iteration for social formats"
       ],
       "weaknesses": [
         "long prompts dilute the subject",
@@ -351,6 +417,13 @@
     {
       "id": "sora-2",
       "name": "Sora 2 / Sora 2 Pro",
+      "latestVersion": "2 (retired)",
+      "aliases": [
+        "sora",
+        "sora-2-pro"
+      ],
+      "freecreateSlug": "veo-3-1",
+      "freecreateUrl": "https://freecreate.app/models/veo-3-1",
       "vendor": "OpenAI",
       "status": "retired",
       "retiredOn": "2026-09-24",
@@ -386,9 +459,10 @@
         "recommendedTargets": [
           "veo-3.1",
           "kling-3.0",
-          "seedance-2.0"
+          "seedance-2.0",
+          "wan-2.7"
         ],
-        "note": "Sora 2's layered Style/Cinematography/Actions structure maps most cleanly onto Veo 3.1 prose + audio, then Kling 3.0 blocks."
+        "note": "Sora 2's layered Style/Cinematography/Actions structure maps most cleanly onto Veo 3.1 prose + audio, Kling 4.5 (kling-3.0) blocks, Seedance 2.6 (seedance-2.0) prose, or Wan 3.0 (wan-2.7) four-block."
       },
       "sources": [
         "https://developers.openai.com/api/docs/guides/video-generation"
@@ -935,6 +1009,115 @@
         "sora-2": {
           "prompt": "Style: Classical wuxia realism, rain-weighted fabric, flat overcast light, mist layers, grounded footwork, no wire work.\nCinematography: Locked-off wide for the approach, then a fast push in on the clash that settles.\nActions: - The grey-robed swordsman rushes in three quick steps.\n- The indigo-robed swordsman turns his blade to meet the strike.\n- Steel meets once with a clean ring.\n- Both hold a locked beat.\n- They step back to guard.\nBackground Sound: Bamboo creak in rain, steady rainfall.\nDialogue: none.",
           "notes": "Legacy. Translate to kling-3.0 for the strongest wuxia target."
+        }
+      }
+    },
+    {
+      "id": "scene-11-ecommerce-runway",
+      "title": "E-commerce lookbook — 6-second studio runway walk with fabric drape",
+      "category": "ecommerce-fashion",
+      "useCase": "Apparel PDP hero video, seasonal lookbook, paid social fashion ad",
+      "difficulty": "intermediate",
+      "input": "One garment lookbook photo: a model in a tailored olive linen trench coat on a warm plaster studio cyc",
+      "anchor": {
+        "subject": "A tall fashion model wearing a tailored olive linen trench coat over a cream knit top and wide-leg trousers, keeping face and garment cut identical",
+        "scene": "Minimalist daylight studio with curved warm plaster cyclorama wall and pale poured-concrete floor",
+        "motion": "Six-second steady walk toward camera, one clean quarter-turn pause at center mark so the coat hem swings and settles naturally",
+        "mood": "Editorial, crisp, tactile luxury retail",
+        "camera": "Full-body tracking pullback on a smooth studio track, 50mm lens, eye-level",
+        "audio": "Soft leather-sole footsteps on concrete, quiet studio room tone, subtle linen rustle, no music",
+        "light": "Large diffused overhead softbox with crisp directional rim light tracing the linen weave and lapel stitching"
+      },
+      "prompts": {
+        "seedance-2.0": {
+          "prompt": "Keep the fashion model from the reference image unchanged in face, hairstyle, and exact tailored olive linen trench coat over a cream knit top and wide-leg trousers. She walks smoothly toward the lens across a pale poured-concrete floor in a minimalist daylight studio with a curved warm plaster cyclorama wall, then executes one clean quarter-turn pause at the center mark so the belted coat hem swings and settles with realistic fabric weight. A large diffused overhead softbox illuminates the scene while a crisp directional rim light traces the linen weave and lapel stitching. Full-body tracking pullback on a smooth studio track at eye level with a 50mm lens, steady horizon. Editorial luxury retail realism, soft leather-sole footsteps on concrete, subtle linen rustle, quiet studio room tone, no music. Preserve button count, collar geometry, and garment color; no fabric melting, no logo, no text, no watermark, no subtitles.",
+          "notes": "Lead with face and garment lock before the walk verb; Seedance 2.6 keeps coat drape natural when button and collar geometry are explicitly anchored."
+        },
+        "kling-3.0": {
+          "prompt": "Scene: Minimalist daylight photo studio with a curved warm plaster cyclorama wall and pale poured-concrete floor, large diffused overhead softbox plus directional rim light tracing the linen weave.\nCharacters: One tall fashion model from the reference image, preserving identical face, hairstyle, tailored olive linen trench coat, cream knit top, and wide-leg trousers.\nAction: Over 6 seconds she walks steadily toward camera, hits a center mark, and makes one clean quarter-turn pause so the coat hem swings and settles naturally.\nCamera: Full-body eye-level tracking pullback on a smooth studio track, 50mm lens, steady framing.\nAudio & Style: Soft leather-sole footsteps on concrete, subtle linen rustle, quiet studio room tone, no music. Crisp editorial luxury lookbook realism.\nNegative: no face drift, no wardrobe alteration, no fabric melting, no extra buttons, no added accessories, no text, no watermark, no subtitles.",
+          "notes": "Kling 4.5 / 3.0 holds garment lapels and button lines cleanly when exclusions list fabric melting and extra buttons in the Negative block."
+        },
+        "veo-3.1": {
+          "prompt": "Keep the fashion model from the reference image identical in face, hairstyle, and tailored olive linen trench coat layered over a cream knit top and wide-leg trousers. In a minimalist daylight studio with a curved warm plaster cyclorama wall and pale poured-concrete floor, she walks smoothly toward camera for 6 seconds and makes one clean quarter-turn pause at center mark so the coat hem swings and settles naturally. A large diffused overhead softbox and a directional rim light highlight the linen weave and lapel stitching. Full-body eye-level tracking pullback on a smooth studio track, 50mm lens, crisp editorial fashion lookbook realism, avoid fabric warping, no logo, no subtitles, no watermark.\n\nDialogue: none.\nAudio: soft leather-sole footsteps on concrete, faint linen rustle on the turn, quiet studio room tone, no music.",
+          "notes": "Veo 3.1 captures crisp footstep cadence and cloth rustle; state 'no music' explicitly so it does not score a runway track."
+        },
+        "wan-2.7": {
+          "prompt": "Entity: One tall fashion model from the reference image, preserving identical face, hairstyle, tailored olive linen trench coat, cream knit top, and wide-leg trousers.\nScene: Minimalist daylight photo studio with curved warm plaster cyclorama wall, pale poured-concrete floor, large diffused overhead softbox, and crisp directional rim light tracing the linen weave.\nMotion: Steady 6-second walk toward camera followed by one clean quarter-turn pause at center mark so the coat hem swings and settles naturally. Full-body eye-level tracking pullback on a smooth studio track, 50mm lens; avoid fabric warping, no text, no watermark.\nSound: Soft leather-sole footsteps on concrete, subtle linen rustle, quiet studio room tone, no music.",
+          "notes": "Put garment structure in Entity and keep Motion strictly focused on stride cadence and hem inertia so Wan 3.0 / 2.7 does not redraw the lapel."
+        },
+        "hailuo-02": {
+          "prompt": "The fashion model from the reference image walks steadily toward camera for 6 seconds across pale concrete against a warm plaster cyclorama, pausing in a clean quarter-turn so her tailored olive linen trench coat swings and settles with real weight. Same face, cream knit top, and trousers unchanged; eye-level tracking pullback, soft studio light, quiet footsteps, no music, no watermark.",
+          "notes": "Terse 61-word prompt. MiniMax H3 / Hailuo excels at natural coat-hem pendulum physics when appearance is not over-described."
+        },
+        "gemini-omni": {
+          "prompt": "Animate a 6-second e-commerce runway lookbook clip using the reference image. Keep the model's face, hairstyle, tailored olive linen trench coat, cream knit top, and wide-leg trousers identical. Set in a minimalist warm plaster cyclorama studio with pale concrete floor and overhead softbox plus crisp rim light. She walks steadily toward camera and completes one clean quarter-turn pause at center mark so the coat hem swings and settles naturally. Eye-level full-body tracking pullback on a smooth track, 50mm lens. Audio: soft footsteps on concrete, subtle linen rustle, quiet room tone, no music.",
+          "notes": "Google Omni 1.2 Flash works well for rapid merchandiser follow-ups such as 'slow the turn by half a second and hold the back pleat visible'."
+        },
+        "runway-gen4.5": {
+          "prompt": "Preserve the fashion model from the reference image with identical face, hairstyle, and tailored olive linen trench coat over a cream knit top and wide-leg trousers. Minimalist daylight studio with curved warm plaster cyclorama wall and pale poured-concrete floor, large diffused overhead softbox with crisp directional rim light tracing the linen weave. She walks smoothly toward camera for 6 seconds and executes one clean quarter-turn pause at center mark so the coat hem swings naturally. Full-body eye-level tracking pullback on a smooth studio track, 50mm lens, editorial luxury lookbook realism, no logo, no text, no watermark.",
+          "notes": "No native audio; add room tone and footstep foley in post. With Aleph 2.0, swap lighting temperature or cyc wall tone without re-shooting the walk."
+        },
+        "happyhorse-1.0": {
+          "prompt": "6s duration. Keep the model's face and olive linen trench coat identical to the reference image as she walks smoothly toward camera in a warm plaster studio, making a quarter-turn pause while the coat hem swings naturally; eye-level pullback, soft footsteps, no music, no watermark.",
+          "notes": "46 words. Fits HappyHorse 1.1 / 1.0's compact sweet spot while locking face, fabric swing, and clean footstep audio."
+        },
+        "sora-2": {
+          "prompt": "Style: Crisp editorial luxury retail lookbook realism, tactile linen weave, muted warm plaster palette.\nCinematography: Full-body eye-level tracking pullback on a smooth studio track, 50mm lens, overhead diffused softbox with directional rim light.\nActions: - Keep the model's face and tailored olive linen trench coat identical to the reference image.\n- She walks steadily toward camera across pale concrete for four seconds.\n- At center mark she completes one clean quarter-turn pause.\n- The coat hem swings and settles naturally without distortion.\nBackground Sound: Soft leather-sole footsteps on concrete, faint linen rustle, quiet studio room tone, no music.\nDialogue: none.",
+          "notes": "Archival Sora 2 reference. API retired 2026-09-24; translate to kling-4.5 (kling-3.0) or seedance-2.6 (seedance-2.0) for production."
+        }
+      }
+    },
+    {
+      "id": "scene-12-architectural-relight",
+      "title": "Architectural relight — day-to-dusk glass pavilion with slow push-in",
+      "category": "architecture",
+      "useCase": "Real-estate launch reel, architectural visualization, hospitality hero",
+      "difficulty": "intermediate",
+      "anchor": {
+        "subject": "A cantilevered cedar-and-glass modern pavilion beside a still dark reflection pool",
+        "scene": "Coastal pine courtyard with raked gravel path and low travertine retaining walls",
+        "motion": "Late afternoon sunlight transitions smoothly into cobalt blue-hour dusk as warm 2700K recessed interior lights illuminate the cedar ceiling and reflect cleanly across the pool",
+        "mood": "Architectural, serene, high-contrast warmth against cool twilight",
+        "camera": "Steady slow push-in along the gravel axis at waist height, 24mm rectilinear architectural lens, vertical lines kept plumb",
+        "audio": "Distant coastal breeze through pine needles, faint water lap at the pool edge, no music",
+        "light": "Low-angle golden sunlight giving way to cool twilight sky while warm interior architectural lighting comes alive"
+      },
+      "prompts": {
+        "seedance-2.0": {
+          "prompt": "A cantilevered cedar-and-glass modern pavilion stands beside a still dark reflection pool inside a coastal pine courtyard with a raked gravel path and low travertine retaining walls. Over eight seconds, low-angle late afternoon golden sunlight fades smoothly into cool cobalt twilight while warm 2700K recessed interior ceiling lights switch on progressively across the living gallery, casting crisp warm reflections over the dark water. Steady slow push-in along the gravel axis at waist height with a 24mm rectilinear architectural lens, keeping every steel mullion and vertical line strictly plumb. Distant coastal breeze through pine needles, faint water lap at the pool edge, no music. Photorealistic architectural photography, physically accurate glass transparency and water reflection, no people entering frame, no lens flare, no flickering lights, no text, no watermark, no subtitles.",
+          "notes": "Specifying '24mm rectilinear' and 'vertical lines strictly plumb' prevents perspective drift during Seedance 2.6's push-in."
+        },
+        "kling-3.0": {
+          "prompt": "Scene: Coastal pine courtyard with raked gravel path, low travertine retaining walls, and a still dark reflection pool beside a cantilevered cedar-and-glass modern pavilion.\nCharacters: none. Architecture and landscape only.\nAction: Late afternoon golden sunlight fades smoothly into cool cobalt blue-hour dusk while warm 2700K recessed interior ceiling lights switch on progressively and reflect cleanly across the dark pool.\nCamera: Steady slow push-in along the gravel axis at waist height, 24mm rectilinear lens, vertical structural lines kept strictly plumb.\nAudio & Style: Distant coastal breeze through pine needles, faint water lap at the pool edge, no music. Photorealistic architectural visualization, crisp glass and water reflections.\nNegative: no people, no vehicles, no flickering lights, no warped verticals, no lens flare, no text, no watermark, no subtitles.",
+          "notes": "Explicitly setting 'Characters: none' keeps Kling 4.5 / 3.0 from spawning silhouettes behind the glass."
+        },
+        "veo-3.1": {
+          "prompt": "A cantilevered cedar-and-glass modern pavilion stands beside a still dark reflection pool in a coastal pine courtyard bordered by raked gravel and low travertine walls. In one continuous eight-second transition, low-angle golden afternoon light shifts smoothly into cool cobalt twilight as warm 2700K recessed interior lights illuminate the cedar ceiling and reflect sharply across the calm pool. Steady slow push-in along the gravel axis at waist height using a 24mm rectilinear architectural lens with plumb vertical lines, photorealistic architectural cinematography, no people, no flickering lights, no watermark, no subtitles.\n\nDialogue: none.\nAudio: distant coastal breeze through pine needles and a faint water lap against the stone pool edge; no music, no birds.",
+          "notes": "Veo 3.1 handles day-to-dusk exposure transitions smoothly; exclude birds and music explicitly to preserve minimalist stillness."
+        },
+        "wan-2.7": {
+          "prompt": "Entity: A cantilevered cedar-and-glass modern pavilion beside a dark reflection pool, no people, no vehicles.\nScene: Coastal pine courtyard with raked gravel path and low travertine retaining walls transitioning from late afternoon golden sun to cool cobalt blue-hour dusk.\nMotion: Steady slow push-in along the gravel axis at waist height with a 24mm rectilinear lens and plumb vertical lines while warm 2700K recessed interior lights switch on progressively and reflect cleanly in the dark water; avoid warped verticals, no flickering, no watermark.\nSound: Distant coastal breeze through pine needles, faint water lap at the pool edge, no music.",
+          "notes": "Naming the 2700K interior lighting ramp inside Motion ensures Wan 3.0 / 2.7 treats the relight as a temporal event rather than a static dusk frame."
+        },
+        "hailuo-02": {
+          "prompt": "A cantilevered cedar-and-glass pavilion beside a still dark reflection pool in a coastal pine courtyard transitions from golden afternoon sun to cobalt twilight as warm interior lights switch on and reflect sharply on the calm water. Slow waist-height push-in along the gravel path, vertical lines plumb, coastal breeze, no music, no watermark.",
+          "notes": "54 words. MiniMax H3 / Hailuo renders subtle water ripples and specular reflection shifts cleanly when the prompt stays terse."
+        },
+        "gemini-omni": {
+          "prompt": "Generate an 8-second architectural relight sequence of a cantilevered cedar-and-glass pavilion beside a still dark reflection pool in a coastal pine courtyard with raked gravel and low travertine walls. Transition smoothly from low golden afternoon sunlight into cool cobalt blue-hour dusk as warm 2700K recessed interior ceiling lights turn on progressively and reflect clearly across the water. Steady slow push-in along the gravel axis at waist height, 24mm rectilinear lens, vertical lines kept plumb, no people. Audio: distant coastal breeze in pines and faint water lap, no music.",
+          "notes": "Google Omni 1.2 Flash lets architects iterate directly: 'make the twilight deeper cobalt and warm the cedar ceiling reflections by 15 percent'."
+        },
+        "runway-gen4.5": {
+          "prompt": "Re-light and animate a cantilevered cedar-and-glass pavilion beside a still dark reflection pool in a coastal pine courtyard with raked gravel and low travertine walls: shift low golden afternoon sunlight smoothly into cool cobalt twilight as warm 2700K recessed interior ceiling lights turn on progressively and reflect crisply in the calm water. Steady slow push-in along the gravel axis at waist height, 24mm rectilinear architectural lens, vertical lines plumb, photorealistic architectural cinematography, no people, no lens flare, no text, no watermark.",
+          "notes": "Aleph 2.0's 're-light' verb is tailor-made for existing daylight architectural drone or slider plates; add coastal ambience in post."
+        },
+        "happyhorse-1.0": {
+          "prompt": "8s duration. Cantilevered cedar-and-glass pavilion beside a dark reflection pool shifts from golden sun to cobalt dusk as warm interior lights glow across the water; slow waist-height push-in along gravel, plumb verticals, coastal pine breeze audible, no music, no watermark.",
+          "notes": "41 words. Keeps both the light ramp and the push-in legible inside HappyHorse 1.1 / 1.0's compact word band."
+        },
+        "sora-2": {
+          "prompt": "Style: Photorealistic architectural visualization, clean travertine and cedar textures, warm 2700K interior glow against cool cobalt twilight.\nCinematography: Steady slow push-in along the raked gravel axis at waist height, 24mm rectilinear lens, vertical structural lines kept strictly plumb.\nActions: - Low golden afternoon sunlight dims smoothly across the coastal pine courtyard.\n- The sky deepens into cool cobalt blue hour.\n- Warm 2700K recessed ceiling lights illuminate progressively inside the cedar-and-glass pavilion.\n- Crisp warm reflections emerge across the still dark reflection pool.\nBackground Sound: Distant coastal breeze through pine needles, faint water lap at the pool edge, no music.\nDialogue: none.",
+          "notes": "Archival Sora 2 reference. API retired 2026-09-24; translate to veo-3.1 or kling-4.5 (kling-3.0) for live generation."
         }
       }
     }
