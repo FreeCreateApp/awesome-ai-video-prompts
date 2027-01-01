@@ -1,0 +1,55 @@
+{
+  "id": "scene-13-character-consistency",
+  "title": "Reference-to-video — locking character identity from a turnaround sheet across a two-beat walk",
+  "category": "reference-to-video",
+  "useCase": "Multi-shot brand mascot consistency, episodic AI shorts, character-locked storyboards",
+  "difficulty": "advanced",
+  "input": "One 3-view character turnaround reference sheet (front, side, back) on neutral grey: a young bike courier wearing silver wire glasses, a burnt-orange waxed canvas jacket, and a charcoal roll-top backpack",
+  "anchor": {
+    "subject": "The courier from the turnaround reference sheet, keeping face, short dark wavy hair, silver wire glasses, burnt-orange waxed canvas jacket, and charcoal roll-top backpack identical across every angle",
+    "scene": "Sunlit European limestone courtyard with arched stone colonnade and potted olive trees",
+    "motion": "Two-beat 6-second continuous move: the courier walks briskly across the courtyard in profile for three seconds, then pivots ninety degrees toward camera, adjusts the backpack strap, and gives a brief composed nod",
+    "mood": "Grounded, editorial, warm daylight realism",
+    "camera": "Smooth eye-level lateral tracking shot curving gently into a medium close-up on the turn, 50mm prime lens, shallow depth of field",
+    "audio": "Crisp sneaker steps on limestone flagstones, light canvas jacket rustle, faint courtyard breeze, no music",
+    "light": "Clean late-morning directional sunlight casting soft stone shadows with gentle warm bounce off the limestone walls"
+  },
+  "prompts": {
+    "seedance-2.0": {
+      "prompt": "Reference image 1 supplies the 3-view character turnaround sheet. Keep the young courier's face, short dark wavy hair, silver wire glasses, burnt-orange waxed canvas jacket, and charcoal roll-top backpack strictly identical from profile to front-facing angle. Across a sunlit European limestone courtyard lined with an arched stone colonnade and potted olive trees, the courier walks briskly from left to right for three seconds, then pivots ninety degrees toward camera, adjusts the left backpack strap with one hand, and offers a brief composed nod. Clean late-morning directional sunlight casts soft shadows on the flagstones with gentle warm bounce from the walls. Smooth eye-level lateral tracking shot on a 50mm prime lens that curves cleanly into a medium close-up during the turn. Crisp sneaker footsteps on stone, light waxed-canvas rustle, faint courtyard breeze, no music. Naturalistic daylight realism, preserve glasses frame geometry and jacket pocket seams, no face drift, no wardrobe change, no extra pedestrians, no text, no watermark, no subtitles.",
+      "notes": "Seedance 2.6 excels at Reference-to-Video when 'Reference image 1' is declared first and the turnaround-sheet invariants (glasses frame, jacket pockets, backpack) are named before the pivot beat."
+    },
+    "kling-3.0": {
+      "prompt": "Scene: Sunlit European limestone courtyard with an arched stone colonnade, potted olive trees, and clean late-morning directional sunlight bouncing warmly off the stone walls.\nCharacters: The young courier from the supplied 3-view character turnaround reference sheet, preserving identical face, short dark wavy hair, silver wire glasses, burnt-orange waxed canvas jacket, and charcoal roll-top backpack through profile and front angles.\nAction: Over 6 seconds the courier walks briskly across the courtyard in profile for three seconds, pivots ninety degrees toward camera, adjusts the left backpack strap, and gives a brief composed nod.\nCamera: Smooth eye-level lateral tracking shot curving gently into a medium close-up on the turn, 50mm prime lens, steady horizon.\nAudio & Style: Crisp sneaker footsteps on limestone flagstones, light canvas jacket rustle, faint courtyard breeze, no music. Grounded editorial daylight realism.\nNegative: no face drift, no glasses vanishing, no jacket color shift, no backpack strap morphing, no extra people, no text, no watermark, no subtitles.",
+      "notes": "Kling 4.5 / 3.0 holds eyeglasses and collar seams steady through a 90-degree head turn when 'no glasses vanishing' and 'no jacket color shift' are listed explicitly in Negative."
+    },
+    "veo-3.1": {
+      "prompt": "Use the supplied 3-view character turnaround reference sheet to lock the young courier's identity: keep the exact same face, short dark wavy hair, silver wire glasses, burnt-orange waxed canvas jacket, and charcoal roll-top backpack unchanged across both side and front views. In a sunlit European limestone courtyard bordered by an arched stone colonnade and potted olive trees, the courier walks briskly in profile for three seconds, then pivots ninety degrees toward camera, adjusts the left backpack strap, and gives a brief composed nod. Clean late-morning directional sunlight with warm bounce off the stone walls, smooth eye-level 50mm lateral tracking shot curving gently into a medium close-up, grounded daylight realism, no face drift, no wardrobe change, no watermark, no subtitles.\n\nDialogue: none.\nAudio: crisp sneaker footsteps on limestone flagstones, subtle waxed-canvas jacket rustle, faint courtyard breeze, no music.",
+      "notes": "Veo 3.1 tracks the pivot cleanly when the turnaround sheet is fed as reference input and the profile-to-front transition is kept to one unhurried 90-degree beat."
+    },
+    "wan-2.7": {
+      "prompt": "Entity: The young courier from the supplied 3-view character turnaround reference sheet, preserving identical face, short dark wavy hair, silver wire glasses, burnt-orange waxed canvas jacket, and charcoal roll-top backpack.\nScene: Sunlit European limestone courtyard with an arched stone colonnade, potted olive trees, and clean late-morning directional sunlight with warm wall bounce.\nMotion: Over 6 seconds the courier walks briskly across the flagstones in profile for three seconds, pivots ninety degrees toward camera, adjusts the left backpack strap, and gives a brief composed nod. Smooth eye-level 50mm lateral tracking shot curving gently into a medium close-up; preserve face and outfit geometry, no face drift, no watermark.\nSound: Crisp sneaker footsteps on stone, light waxed-canvas rustle, faint courtyard breeze, no music.",
+      "notes": "Keep all static character traits in Entity and only describe the walk, 90-degree pivot, and strap adjustment in Motion so Wan 3.0 / 2.7 avoids redrawing the glasses mid-turn."
+    },
+    "hailuo-02": {
+      "prompt": "Using the supplied turnaround reference sheet, keep the courier's face, silver wire glasses, burnt-orange waxed canvas jacket, and charcoal backpack identical as they walk across a sunlit limestone courtyard in profile, pivot ninety degrees toward camera, adjust the backpack strap, and give a brief nod. Smooth 50mm eye-level tracking move, soft stone footsteps, courtyard breeze, no music, no watermark.",
+      "notes": "59 words. MiniMax H3 / Hailuo preserves strap contact and shoulder weight transfer cleanly when the prompt stays focused on one crisp physical gesture."
+    },
+    "gemini-omni": {
+      "prompt": "Generate a 6-second reference-to-video clip anchored to the supplied 3-view character turnaround sheet. Keep the courier's face, short dark wavy hair, silver wire glasses, burnt-orange waxed canvas jacket, and charcoal roll-top backpack strictly unchanged across side and front views. Place the courier in a sunlit European limestone courtyard with an arched colonnade and potted olive trees under late-morning directional sunlight. They walk briskly in profile for three seconds, pivot ninety degrees toward camera, adjust the left backpack strap, and give a brief composed nod. Smooth 50mm eye-level lateral tracking shot curving into a medium close-up. Audio: crisp stone footsteps, light canvas rustle, faint breeze, no music.",
+      "notes": "Google Omni 1.2 Flash supports targeted follow-up turns such as 'hold the front-facing nod one second longer and keep the silver glasses rim sharper'."
+    },
+    "runway-gen4.5": {
+      "prompt": "Preserve the young courier from the supplied 3-view character turnaround reference sheet with identical face, short dark wavy hair, silver wire glasses, burnt-orange waxed canvas jacket, and charcoal roll-top backpack across every angle. In a sunlit European limestone courtyard lined with an arched colonnade and potted olive trees under warm late-morning directional sunlight, the courier walks briskly in profile for three seconds, then pivots ninety degrees toward camera, adjusts the left backpack strap, and gives a brief composed nod. Smooth eye-level 50mm lateral tracking shot curving gently into a medium close-up, grounded editorial realism, no face drift, no wardrobe change, no text, no watermark.",
+      "notes": "Pair Gen-4.5 reference image lock with a clean neutral-background turnaround sheet; add limestone footstep foley in post."
+    },
+    "happyhorse-1.0": {
+      "prompt": "6s duration. Keep the courier's face, silver wire glasses, burnt-orange jacket, and charcoal backpack identical to the turnaround reference sheet as they cross a sunlit limestone courtyard, pivot toward camera, adjust the strap, and nod. Smooth 50mm tracking shot, stone footsteps, light breeze, no music, no watermark.",
+      "notes": "47 words. Fits HappyHorse 1.1 / 1.0's compact word band while anchoring the turnaround sheet, glasses, and single turn gesture."
+    },
+    "sora-2": {
+      "prompt": "Style: Grounded editorial daylight realism, clean late-morning sunlight with warm bounce off limestone walls, no watermark.\nCinematography: Smooth eye-level lateral tracking shot on a 50mm prime lens curving gently into a medium close-up during the turn.\nActions: - Keep the courier's face, short dark wavy hair, silver wire glasses, burnt-orange waxed canvas jacket, and charcoal roll-top backpack identical to the supplied turnaround reference sheet.\n- The courier walks briskly across the sunlit limestone courtyard in profile for three seconds.\n- They pivot ninety degrees toward camera, adjust the left backpack strap, and give a brief composed nod.\nBackground Sound: Crisp sneaker footsteps on limestone flagstones, light canvas jacket rustle, faint courtyard breeze, no music.\nDialogue: none.",
+      "notes": "Archival Sora 2 reference. API retired 2026-09-24; translate to seedance-2.6 (seedance-2.0) or kling-4.5 (kling-3.0) for live reference-to-video generation."
+    }
+  }
+}

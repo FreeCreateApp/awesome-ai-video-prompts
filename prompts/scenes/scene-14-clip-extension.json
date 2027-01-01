@@ -1,0 +1,55 @@
+{
+  "id": "scene-14-clip-extension",
+  "title": "Clip extension — continuing a 5-second rain-alley dolly shot into a storefront reveal",
+  "category": "video-extension",
+  "useCase": "Extending 5s AI clips to 10–15s without scene drift, multi-beat storytelling, first-to-last keyframe bridges",
+  "difficulty": "intermediate",
+  "input": "Final frame of an existing 5-second clip: a cyclist in a matte-black raincoat paused on a steel commuter bike under a warm amber awning in a wet brick alley at twilight",
+  "anchor": {
+    "subject": "The exact same cyclist from the final frame wearing a damp matte-black hooded raincoat on a dark-green steel commuter bicycle with a front wire basket",
+    "scene": "Narrow rain-slicked brick alley at blue-hour twilight leading forward past a glowing warm-lit corner bakery storefront",
+    "motion": "Continuing seamlessly from the final frame, the cyclist shifts weight onto the pedal, pushes off smoothly out from under the amber awning, and glides past the illuminated bakery window while tires slice shallow puddles",
+    "mood": "Atmospheric, unhurried, tactile urban twilight",
+    "camera": "Continuous forward tracking shot matching the previous 35mm lens, waist-high height, and slow pace without reframing or abrupt speed change",
+    "audio": "Steady light rain on fabric, wet bicycle tire hiss over brick puddles, soft freewheel click, distant city murmur, no music",
+    "light": "Unchanged cool blue-hour sky overhead transitioning smoothly into warm 3000K amber storefront spill reflecting across wet bricks"
+  },
+  "prompts": {
+    "seedance-2.0": {
+      "prompt": "Continuing seamlessly from the final frame of the previous clip, keep the exact same cyclist, damp matte-black hooded raincoat, dark-green steel commuter bicycle with front wire basket, wet brick alley geometry, and cool blue-hour twilight exposure unchanged. The cyclist shifts weight onto the right pedal, pushes off smoothly from beneath the warm amber awning, and glides forward past an illuminated corner bakery storefront while both tires slice cleanly through shallow rain puddles. Maintain the identical 35mm waist-high forward tracking camera speed and angle from the ending shot with zero abrupt reframe or exposure jump, letting warm 3000K bakery window light spill naturally across the damp raincoat and wet brick. Steady light rain on nylon, crisp wet tire hiss over brick, soft bicycle freewheel click, distant city murmur, no music. Photorealistic urban twilight continuity, no wardrobe change, no bicycle redesign, no lighting flicker, no text, no watermark, no subtitles.",
+      "notes": "Repeating focal length (35mm), raincoat finish, and twilight exposure inside the opening continuation sentence prevents Seedance 2.6 from re-grading the extended segment."
+    },
+    "kling-3.0": {
+      "prompt": "Scene: Continuing seamlessly from the final frame of the previous rain-alley clip: narrow wet brick alley at cool blue-hour twilight extending forward past a warm 3000K illuminated corner bakery storefront.\nCharacters: The identical cyclist from the ending frame in a damp matte-black hooded raincoat riding a dark-green steel commuter bicycle with a front wire basket.\nAction: Picking up directly from the paused pose under the amber awning, the cyclist pushes down on the pedal, rolls smoothly forward through shallow brick puddles, and glides past the glowing bakery window over 6 seconds.\nCamera: Continuous waist-high forward tracking move matching the previous 35mm lens and steady pace, zero jump cut or sudden reframe.\nAudio & Style: Steady light rain on coat, wet tire hiss over brick puddles, soft freewheel click, distant city murmur, no music. Unbroken photorealistic twilight continuity.\nNegative: no exposure shift, no raincoat color change, no bicycle morphing, no sudden camera cut, no extra vehicles, no text, no watermark, no subtitles.",
+      "notes": "Kling 4.5's start/end keyframe mode pairs naturally with clip extension: lock the prior clip's final frame as start frame and state 'no exposure shift' in Negative."
+    },
+    "veo-3.1": {
+      "prompt": "Continuing seamlessly from the final frame of the previous clip, keep the identical cyclist in a damp matte-black hooded raincoat on a dark-green steel commuter bicycle with a front wire basket, preserving the exact wet brick alley and cool blue-hour twilight exposure. Pushing off smoothly from beneath the warm amber awning, the cyclist pedals forward at an unhurried pace and glides past an illuminated 3000K corner bakery storefront as wet tires slice shallow puddles and warm window reflections slide across the brick. Maintain the same 35mm waist-high forward tracking shot and steady speed with no lighting jump, no bicycle redesign, no watermark, no subtitles.\n\nDialogue: none.\nAudio: steady light rain pattering on the raincoat, crisp wet tire hiss across brick puddles, subtle freewheel click, distant city murmur, no music.",
+      "notes": "Veo 3.1's +7s scene extension retains acoustic continuity best when rain density and tire-on-brick cues are restated verbatim from the original segment."
+    },
+    "wan-2.7": {
+      "prompt": "Entity: The identical cyclist from the final frame in a damp matte-black hooded raincoat on a dark-green steel commuter bicycle with a front wire basket.\nScene: Continuing seamlessly from the ending rain-alley frame, narrow wet brick alley at cool blue-hour twilight extending forward past a warm 3000K glowing corner bakery storefront.\nMotion: The cyclist pushes down on the pedal, rolls smoothly out from under the amber awning, and glides forward past the lit bakery window as tires slice shallow puddles. Continuous 35mm waist-high forward tracking move matching the previous speed; preserve coat texture, bike frame, and twilight lighting, no flicker, no watermark.\nSound: Steady light rain on fabric, wet tire hiss across puddles, soft freewheel click, distant city murmur, no music.",
+      "notes": "Anchor the ending frame inside Entity and Scene, then describe only the pedal push-off and puddle roll in Motion so Wan 3.0 / 2.7 avoids hallucinating new street props."
+    },
+    "hailuo-02": {
+      "prompt": "Continuing seamlessly from the final frame, keep the exact same cyclist in a damp matte-black raincoat on a dark-green commuter bike, the 35mm waist-high forward tracking move, and cool twilight rain exposure. They push off from under the amber awning and roll smoothly past a warm lit bakery window as tires slice wet brick puddles. Soft rain, tire hiss, no music, no watermark.",
+      "notes": "63 words. MiniMax H3 / Hailuo renders realistic puddle splash geometry and continuous wheel rotation when extension prompts stay compact."
+    },
+    "gemini-omni": {
+      "prompt": "Extend the previous 5-second clip seamlessly from its final frame for 6 additional seconds. Keep the cyclist's damp matte-black hooded raincoat, dark-green steel bicycle with front wire basket, wet brick alley, and cool blue-hour twilight exposure identical. The cyclist pushes off from under the amber awning and glides smoothly forward past a warm 3000K lit corner bakery window as tires slice shallow puddles. Maintain the same 35mm waist-high forward tracking shot and pace without reframing. Audio: steady light rain, wet tire hiss on brick, soft freewheel click, no music.",
+      "notes": "Google Omni 1.2 Flash lets you iterate directly on the extended segment, e.g. 'keep the bakery window reflection brighter on the wet brick without brightening the sky'."
+    },
+    "runway-gen4.5": {
+      "prompt": "Extend seamlessly from the final frame of the previous clip while preserving the identical cyclist in a damp matte-black hooded raincoat, dark-green steel commuter bicycle with front wire basket, narrow wet brick alley, and cool blue-hour twilight lighting. Pushing off from beneath the amber awning, the cyclist glides steadily forward past a warm 3000K illuminated corner bakery window as wet tires slice shallow puddles. Match the previous 35mm waist-high forward tracking pace with zero exposure jump, no bicycle redesign, no lighting flicker, no text, no watermark.",
+      "notes": "Gen-4.5's extend workflow works cleanly when focal length and color temperature (blue-hour sky + 3000K storefront spill) are repeated verbatim; carry rain ambience in post."
+    },
+    "happyhorse-1.0": {
+      "prompt": "6s duration. Continuing seamlessly from the final frame, keep the same 35mm framing, twilight rain light, and cyclist in a matte-black raincoat as they push off from the amber awning and roll past a warm lit bakery window. Tire hiss on wet brick, soft rain, no music, no watermark.",
+      "notes": "49 words. Preserves lens, exposure, and wet-brick tire audio continuity inside HappyHorse 1.1 / 1.0's compact budget."
+    },
+    "sora-2": {
+      "prompt": "Style: Unbroken photorealistic urban twilight continuity, cool blue-hour sky meeting warm 3000K bakery storefront spill on wet brick, no watermark.\nCinematography: Continuing seamlessly from the final frame with the exact same 35mm waist-high forward tracking shot and steady pace, zero jump cut.\nActions: - Keep the cyclist's damp matte-black raincoat and dark-green steel commuter bicycle identical to the ending frame.\n- The cyclist shifts weight onto the pedal and pushes off smoothly from beneath the warm amber awning.\n- They glide forward past the illuminated corner bakery window as wet tires slice shallow puddles.\nBackground Sound: Steady light rain on nylon, wet tire hiss over brick puddles, soft freewheel click, distant city murmur, no music.\nDialogue: none.",
+      "notes": "Archival Sora 2 reference. API retired 2026-09-24; translate to veo-3.1 or kling-4.5 (kling-3.0) for live clip extension."
+    }
+  }
+}

@@ -36,6 +36,12 @@ const CONTRADICTIONS = [
     b: /\b(slow push in|zoom in|dolly in)\b/i,
     message: "The prompt forbids zoom while also requesting a zoom move.",
   },
+  {
+    id: "static-vs-moving-camera",
+    a: /\b(locked[- ]?off|static camera|stationary tripod)\b/i,
+    b: /\b(?<!no\s)(dolly|orbit|tracking shot|whip pan|crane shot|steadicam)\b/i,
+    message: "Static/locked-off camera language conflicts with an active moving-camera shot; pick one camera doctrine.",
+  },
 ];
 
 const ARTIST_STYLES = [
@@ -48,7 +54,11 @@ const FORBIDDEN_PLACEHOLDER = /\[(?=[^\]"']*[A-Z]{3,})[^\]"']{1,60}\]|<(?=[^>"']
 // Deliberately narrow: bare "still" appears in ordinary prose ("he sits still",
 // "still holding stars") and must not trigger an image-to-video rule.
 const IMAGE_TO_VIDEO_HINTS = /\b(reference image|supplied image|the source image|animate this|animate the still|the supplied still|input_reference)\b/i;
-const PRESERVATION_HINTS = /\b(keep|preserve|unchanged|identical|exactly as|same face|same pose)\b/i;
+const PRESERVATION_HINTS = /\b(keep|preserve|unchanged|identical|exactly as|same face|same pose|consistent|lock)\b/i;
+
+const REFERENCE_ANCHOR_HINTS = /\b(reference (sheet|image|photo|portrait|turnaround)|turnaround (reference )?sheet|character (turnaround|sheet)|image 1|supplied (turnaround|sheet|character|reference))\b/i;
+const EXTENSION_CONTINUITY_HINTS = /\b(continu(e|ing|ation)|extend(ing)?|from the (last|final|ending) frame|seamless(ly)?|pick(s|ing)? up (directly )?from|match(ing)? (the )?(previous|ending|last))\b/i;
+const EXTENSION_RESET_HINTS = /\b(fade in from black|cut to a (brand )?new scene|brand new location|jump cut to)\b/i;
 
 const AUDIO_HINTS = /\b(audio|sound|music|dialogue|voice|sfx|ambien|room tone|wind|rain|silence)\b/i;
 const NEGATIVE_MUSIC = /\bno music\b/i;
@@ -79,7 +89,7 @@ export function validatePrompt(prompt, modelId, models, options = {}) {
   const issues = [];
   const words = countWords(prompt);
   const cjk = countCJK(prompt);
-  const kind = options.kind ?? "text-to-video"; // or "image-to-video" | "motion-control"
+  const kind = options.kind ?? "text-to-video"; // "image-to-video" | "motion-control" | "reference-to-video" | "video-extension"
 
   const add = (level, id, message) => issues.push({ level, id, message });
 
@@ -176,6 +186,26 @@ export function validatePrompt(prompt, modelId, models, options = {}) {
     add("error", "no-motion-source", "Motion-control prompts must name the reference video/clip they retarget.");
   }
 
+  // 10. Reference-to-video needs explicit turnaround/reference binding + identity lock
+  if (kind === "reference-to-video") {
+    if (!REFERENCE_ANCHOR_HINTS.test(prompt)) {
+      add("error", "no-reference-anchor", "Reference-to-video prompts must name the reference sheet or character image they anchor to.");
+    }
+    if (!PRESERVATION_HINTS.test(prompt)) {
+      add("warning", "no-identity-lock", "Reference-to-video prompts should explicitly lock face, wardrobe, or proportions so identity survives turns.");
+    }
+  }
+
+  // 11. Video extension needs continuity anchors and must avoid scene-reset phrasing
+  if (kind === "video-extension") {
+    if (!EXTENSION_CONTINUITY_HINTS.test(prompt)) {
+      add("warning", "no-continuity-anchor", "Clip-extension prompts should anchor continuation from the previous/final frame (lens, light, wardrobe) to prevent drift.");
+    }
+    if (EXTENSION_RESET_HINTS.test(prompt)) {
+      add("warning", "contradiction:extension-reset", "Clip-extension prompt requests a hard reset (fade from black / new scene) that breaks seamless continuation.");
+    }
+  }
+
   const errors = issues.filter((i) => i.level === "error").length;
   const warnings = issues.filter((i) => i.level === "warning").length;
   const score = Math.max(0, 100 - errors * 25 - warnings * 8 - (issues.length - errors - warnings) * 2);
@@ -198,7 +228,11 @@ export function validateAll(scenes, models) {
         ? "image-to-video"
         : scene.category === "motion-control"
           ? "motion-control"
-          : "text-to-video";
+          : scene.category === "reference-to-video"
+            ? "reference-to-video"
+            : scene.category === "video-extension"
+              ? "video-extension"
+              : "text-to-video";
       results.push({
         sceneId: scene.id,
         kind,

@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,2,30&height=200&section=header&text=Awesome%20AI%20Video%20Prompts&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=108%20curated%20%2B%202509%20imported%20%C2%B7%209%20models%20(2026-12-30)%20%C2%B7%20MCP%20server%20%2B%20translator%20%2B%20linter&descSize=16&descAlignY=60&descColor=cccccc" alt="Awesome AI Video Prompts" width="100%">
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,2,30&height=200&section=header&text=Awesome%20AI%20Video%20Prompts&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=126%20curated%20%2B%202509%20imported%20%C2%B7%209%20models%20(2027-01-02)%20%C2%B7%20MCP%20server%20%2B%20translator%20%2B%20linter&descSize=16&descAlignY=60&descColor=cccccc" alt="Awesome AI Video Prompts" width="100%">
 
 # 🎬 Awesome AI Video Prompts
 
-**Two layers: 108 hand-written prompts that diff 12 scenes across 9 video models, and 2509 attributed prompts imported from 10 open-source collections. Includes a zero-dependency CLI, structural translator, linter, FreeCreate Studio deep-link builder, and read-only MCP server.**
+**Two layers: 126 hand-written prompts that diff 14 scenes across 9 video models, and 2509 attributed prompts imported from 10 open-source collections. Includes a zero-dependency CLI, structural translator, linter, FreeCreate Studio deep-link builder, and read-only MCP server.**
 
 [![Website](https://img.shields.io/badge/website-freecreate.app-7c3aed?style=flat-square&logo=safari&logoColor=white)](https://freecreate.app)
-[![Curated](https://img.shields.io/badge/curated-108-f97316?style=flat-square)](prompts/generated.json)
+[![Curated](https://img.shields.io/badge/curated-126-f97316?style=flat-square)](prompts/generated.json)
 [![Imported](https://img.shields.io/badge/imported-2509-06b6d4?style=flat-square)](prompts/library.json)
 [![MCP](https://img.shields.io/badge/MCP-ready%20(7%20read--only%20tools)-8b5cf6?style=flat-square)](#-mcp-server-quick-start)
-[![Tests](https://img.shields.io/badge/tests-76%20passing-22c55e?style=flat-square)](test)
+[![Tests](https://img.shields.io/badge/tests-77%20passing-22c55e?style=flat-square)](test)
 [![Node](https://img.shields.io/badge/node-%3E%3D%2018-3b82f6?style=flat-square)](package.json)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-22c55e?style=flat-square)](package.json)
 [![License](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
@@ -41,7 +41,7 @@ Most prompt collections on GitHub write one prompt in one dialect and copy-paste
 
 This repo solves that in two layers plus tooling:
 
-**Layer 1 — curated (108 prompts).** Twelve scenes, one file each, written natively for all nine model profiles side by side. Diff two models on the same anchor to see only what changed in dialect.
+**Layer 1 — curated (126 prompts).** Fourteen scenes, one file each, written natively for all nine model profiles side by side. Diff two models on the same anchor to see only what changed in dialect.
 
 **Layer 2 — imported (2509 prompts).** Pulled from ten MIT-licensed open-source collections, retaining exact upstream source, license, credit, and confidence tier. Nothing is re-graded.
 
@@ -84,12 +84,12 @@ Run the zero-dependency read-only MCP server (`aivp mcp`) directly in Claude Des
 
 | Tool | Scope | What it returns |
 |---|---|---|
-| `aivp_search_prompts` | Local | Search curated scenes (108) and/or imported library (2,509) with model/family/category filters |
-| `aivp_get_scene_diff` | Local | 7-field scene anchor + side-by-side prompts & authoring notes for 2+ models |
+| `aivp_search_prompts` | Local | Search curated scenes (126) and/or imported library (2,509) with model/family/category filters |
+| `aivp_get_scene_diff` | Local | 7-field scene anchor + side-by-side prompts, word counts, lint scores, safe Studio deep links & authoring notes for 2+ models |
 | `aivp_translate_prompt` | Local | Deterministic structural translation (accepts aliases like `kling-4.5`, `seedance-2.6`, `wan-3.0`) |
-| `aivp_validate_prompt` | Local | 0–100 lint score + actionable diagnostics (placeholders, contradictions, labels, I2V lock) |
-| `aivp_list_models` | Local | 2026-12-30 verified model registry (optional `activeOnly: true`) |
-| `aivp_build_freecreate_deeplink` | Local | Safe stateless Studio deep link (`auto_submit: false`, `requires_user_click_to_spend_credits: true`) |
+| `aivp_validate_prompt` | Local | 0–100 lint score + actionable diagnostics (placeholders, contradictions, camera conflicts, labels, I2V/R2V/extension anchors, retired models) |
+| `aivp_list_models` | Local | 2027-01-02 verified model registry (optional `activeOnly: true`) |
+| `aivp_build_freecreate_deeplink` | Local | Safe stateless Studio deep link across 7 surfaces (`video`, `i2v`, `reference`, `extend`, `motion`, `image`, `sticker`; `auto_submit: false`, `requires_user_click_to_spend_credits: true`) |
 | `aivp_get_freecreate_catalog` | Read-only GET | Live [freecreate.app/.well-known/ai-catalog.json](https://freecreate.app/.well-known/ai-catalog.json) with offline bundled fallback |
 
 Resources exposed: `aivp://models`, `aivp://scenes`, `aivp://translation-guide`.
@@ -105,8 +105,9 @@ cd awesome-ai-video-prompts
 
 # Curated layer (canonical IDs and modern aliases both work)
 node bin/cli.mjs list --models
-node bin/cli.mjs show scene-11-ecommerce-runway --model kling-4.5
-node bin/cli.mjs search "architectural dusk"
+node bin/cli.mjs show scene-13-character-consistency --model seedance-2.6
+node bin/cli.mjs show scene-14-clip-extension --model kling-4.5
+node bin/cli.mjs search "character turnaround"
 
 # Imported layer
 node bin/cli.mjs library                      # sources, families, confidence tiers
@@ -116,7 +117,7 @@ node bin/cli.mjs get "lanshu-video-kit::sd-001"
 node bin/cli.mjs credits --source zerolu-seedance
 
 # Deep link & MCP server
-node bin/cli.mjs deeplink kling-4.5 "Slow 24mm push-in on a cedar pavilion at dusk" --json
+node bin/cli.mjs deeplink seedance-2.6 "Lock courier identity from turnaround reference sheet" --surface reference --json
 node bin/cli.mjs mcp
 
 # Local interactive site
@@ -147,7 +148,7 @@ libraryRecord("lanshu-video-kit::sd-001").upstreamCredit;
 
 ## 📚 Layer 1 — Curated scenes
 
-Twelve distinct production problems. Each file in [`prompts/scenes/`](prompts/scenes) holds all nine model prompts, the shared 7-field `anchor` (`subject`, `scene`, `motion`, `mood`, `camera`, `audio`, `light`), and a per-model authoring note.
+Fourteen distinct production problems. Each file in [`prompts/scenes/`](prompts/scenes) holds all nine model prompts, the shared 7-field `anchor` (`subject`, `scene`, `motion`, `mood`, `camera`, `audio`, `light`), and a per-model authoring note.
 
 | # | Scene | Category | What it stresses | Hardest part |
 |---|-------|----------|------------------|--------------|
@@ -163,26 +164,28 @@ Twelve distinct production problems. Each file in [`prompts/scenes/`](prompts/sc
 | 10 | [Wuxia duel](prompts/scenes/scene-10-wuxia-duel.json) | wuxia | Chinese semantics, grounded physics | Forbidding wire work that models add by default |
 | 11 | [E-commerce lookbook](prompts/scenes/scene-11-ecommerce-runway.json) | ecommerce-fashion | Face & garment lock, fabric drape | Keeping lapel geometry intact on the turn |
 | 12 | [Architectural relight](prompts/scenes/scene-12-architectural-relight.json) | architecture | Day-to-dusk ramp, rectilinear push-in | Keeping vertical mullions plumb through twilight |
+| 13 | [Character turnaround R2V](prompts/scenes/scene-13-character-consistency.json) | reference-to-video | Multi-angle identity lock from 3-view sheet | Preserving glasses and jacket seams across a 90° turn |
+| 14 | [Rain-alley clip extension](prompts/scenes/scene-14-clip-extension.json) | video-extension | Seamless 5s → 10s+ continuation | Matching 35mm lens, twilight exposure, and puddles without drift |
 
 The `anchor` is invariant. Comparing two models on the same scene isolates prompt dialect differences without confounding idea differences.
 
-### Model registry & format families (`2026-12-30`)
+### Model registry & format families (`2027-01-02`)
 
-Canonical IDs remain backward-compatible; CLI, JS API, and MCP resolve modern aliases automatically.
+Canonical IDs remain backward-compatible; CLI, JS API, and MCP resolve modern aliases and model-hub slugs automatically.
 
-| Model (2026-12-30) | Canonical ID | Aliases | Format Family | Native Audio | Studio Page |
+| Model (2027-01-02) | Canonical ID | Aliases | Format Family | Native Audio | Studio Page |
 |---|---|---|---|---|---|
-| **Kling 4.5 / 3.0** | `kling-3.0` | `kling-4.5`, `kling-4.0`, `kling-v3` | Labeled blocks (`Scene`/`Characters`/`Action`/`Camera`/`Audio & Style`/`Negative`) | Optional | [kling-4-5](https://freecreate.app/models/kling-4-5) |
-| **Seedance 2.6 / 2.0** | `seedance-2.0` | `seedance-2.6`, `seedance-2.5` | Eight-element prose (1 dense paragraph) | Always-on default | [seedance-2-6](https://freecreate.app/models/seedance-2-6) |
-| **Wan 3.0 / 2.7** | `wan-2.7` | `wan-3.0`, `wan-3-0` | Four-block (`Entity`/`Scene`/`Motion`/`Sound`) | Built-in or `audio_url` | [wan-3-0](https://freecreate.app/models/wan-3-0) |
-| **Veo 3.1** | `veo-3.1` | `veo-3-1`, `veo-3.1-lite` | Prose + `Dialogue:` / `Audio:` | Always generated | [veo-3-1](https://freecreate.app/models/veo-3-1) |
-| **Google Omni 1.2 Flash** | `gemini-omni` | `omni-1.2-flash`, `omni-flash` | Instruction-style, iterable | Native audio | [omni-1-2-flash](https://freecreate.app/models/omni-1-2-flash) |
-| **MiniMax H3 / Hailuo 2.3** | `hailuo-02` | `minimax-h3`, `hailuo-2.3` | Terse prose (1–3 sentences) | Native on H3 Max / ref on H3 | [minimax-h3](https://freecreate.app/models/minimax-h3) |
+| **Kling 4.5 / 3.0** | `kling-3.0` | `kling-4.5`, `kling-4.0`, `kling-v3`, `kling-ai` | Labeled blocks (`Scene`/`Characters`/`Action`/`Camera`/`Audio & Style`/`Negative`) | Optional | [kling-4-5](https://freecreate.app/models/kling-4-5) |
+| **Seedance 2.6 / 2.0** | `seedance-2.0` | `seedance-2.6`, `seedance-2.5`, `seedance-ai` | Eight-element prose (1 dense paragraph) | Always-on default | [seedance-2-6](https://freecreate.app/models/seedance-2-6) |
+| **Wan 3.0 / 2.7** | `wan-2.7` | `wan-3.0`, `wan-3-0`, `wan-ai` | Four-block (`Entity`/`Scene`/`Motion`/`Sound`) | Built-in or `audio_url` | [wan-3-0](https://freecreate.app/models/wan-3-0) |
+| **Veo 3.1** | `veo-3.1` | `veo-3-1`, `veo-3.1-lite`, `google-veo` | Prose + `Dialogue:` / `Audio:` | Always generated | [veo-3-1](https://freecreate.app/models/veo-3-1) |
+| **Google Omni 1.2 Flash** | `gemini-omni` | `omni-1.2-flash`, `omni-flash` | Instruction-style, iterable (3–15 s, up to 1080p & Relight) | Native audio | [omni-1-2-flash](https://freecreate.app/models/omni-1-2-flash) |
+| **MiniMax H3 / Hailuo 2.3** | `hailuo-02` | `minimax-h3`, `hailuo-2.3`, `minimax-ai` | Terse prose (1–3 sentences) | Native on H3 Max / ref on H3 | [minimax-h3](https://freecreate.app/models/minimax-h3) |
 | **HappyHorse 1.1 / 1.0** | `happyhorse-1.0` | `happyhorse-1.1`, `happyhorse-1-1` | Compact prose (30–55 words) | Triggered by sound cues | [happyhorse-1-1](https://freecreate.app/models/happyhorse-1-1) |
 | **Runway Gen-4.5 / Aleph 2.0** | `runway-gen4.5` | `runway`, `aleph-2.0` | Prose + edit verbs (`add`/`remove`/`re-light`) | None (post-production) | [freecreate.app/video](https://freecreate.app/video) |
 | **Sora 2 / Sora 2 Pro** ⏹ | `sora-2` | `sora`, `sora-2-pro` | Labeled blocks (`Style`/`Cinematography`/`Actions`) | Retired `2026-09-24` | Migrate → `veo-3.1` / `kling-4.5` |
 
-Machine-readable capability specs live in [`prompts/models.json`](prompts/models.json), and corpus + late-2026 studio families (`vidu-q3-pro`, `vidu-s3`, `pixverse-v7`) live in [`prompts/families.json`](prompts/families.json).
+Machine-readable capability specs live in [`prompts/models.json`](prompts/models.json), and corpus + active studio families (`vidu-q3-pro`, `vidu-s3`, `pixverse-v7`, `muse-video-2`) live in [`prompts/families.json`](prompts/families.json).
 
 ---
 
@@ -266,10 +269,10 @@ $ aivp validate kling-4.5 prompt.txt
 score 96  words 118  OK
 
 $ aivp validate --all
-108 prompts checked — 0 errors, 0 warnings
+126 prompts checked — 0 errors, 0 warnings
 ```
 
-Catches unresolved placeholders (`[BRAND NAME]`, `{CITY}`), visual contradictions (4K + film grain, slow-mo + high-speed, cinematic dolly + shaky handheld, "no zoom" + "push in"), director style pile-ups, missing labeled blocks, length envelope overflow, missing audio cues on audio-native models, image-to-video preservation omissions, motion-control missing clip references, and retired models.
+Catches unresolved placeholders (`[BRAND NAME]`, `{CITY}`), visual & camera contradictions (4K + film grain, slow-mo + high-speed, cinematic dolly + shaky handheld, locked-off tripod + orbit/tracking, "no zoom" + "push in"), director style pile-ups, missing labeled blocks, length envelope overflow, missing audio cues on audio-native models, image-to-video preservation omissions, reference-to-video turnaround anchor/identity-lock omissions, clip-extension continuity drift or reset phrases, motion-control missing clip references, and retired models.
 
 ---
 
@@ -278,12 +281,12 @@ Catches unresolved placeholders (`[BRAND NAME]`, `{CITY}`), visual contradiction
 ```text
 awesome-ai-video-prompts/
 ├── prompts/
-│   ├── models.json            # 2026-12-30 verified capability registry
+│   ├── models.json            # 2027-01-02 verified capability registry
 │   ├── families.json          # corpus + extended studio families
 │   ├── generated.json         # curated aggregate (built)
 │   ├── library.json           # imported corpus with provenance (built)
 │   ├── library-report.json    # importer rejections with reasons (built)
-│   └── scenes/                # 12 curated scene files (source of truth)
+│   └── scenes/                # 14 curated scene files (source of truth)
 ├── data/snapshots/            # committed upstream bytes (offline reproducible)
 ├── src/
 │   ├── models.mjs             # registry loading & alias resolution
@@ -307,7 +310,7 @@ awesome-ai-video-prompts/
 │   ├── PROMPT-TRANSLATION.md
 │   └── CORPUS-ANALYSIS.md
 ├── ATTRIBUTION.md
-└── test/                      # 76 passing tests
+└── test/                      # 77 passing tests
 ```
 
 ---
@@ -316,8 +319,8 @@ awesome-ai-video-prompts/
 
 ```bash
 npm run build                  # curated + imported + site + corpus analysis
-npm run lint:data              # 108 curated prompts (0 errors) + corpus summary
-npm test                       # 76 tests
+npm run lint:data              # 126 curated prompts (0 errors) + corpus summary
+npm test                       # 77 tests
 ```
 
 ---
@@ -328,8 +331,8 @@ npm test                       # 76 tests
 |---|---|
 | 🌐 Interactive Docs | [freecreateapp.github.io/awesome-ai-video-prompts](https://freecreateapp.github.io/awesome-ai-video-prompts/) |
 | 🔌 FreeCreate MCP | [freecreate.app/mcp](https://freecreate.app/mcp) · [ai-catalog.json](https://freecreate.app/.well-known/ai-catalog.json) |
-| 🎬 Video Studio | [freecreate.app/video](https://freecreate.app/video) · [image-to-video](https://freecreate.app/image-to-video-generator) · [motion control](https://freecreate.app/motion-control-ai) |
-| 🖼 Image Tools | [freecreate.app/image-tools](https://freecreate.app/image-tools) |
+| 🎬 Video Studio | [freecreate.app/video](https://freecreate.app/video) · [image-to-video](https://freecreate.app/image-to-video-generator) · [reference-to-video](https://freecreate.app/reference-to-video) · [video extender](https://freecreate.app/ai-video-extender) · [motion control](https://freecreate.app/motion-control-ai) |
+| 🖼 Image Tools | [freecreate.app/image-tools](https://freecreate.app/image-tools) · [ai-sticker-generator](https://freecreate.app/ai-sticker-generator) |
 | 📖 Translation Guide | [docs/PROMPT-TRANSLATION.md](docs/PROMPT-TRANSLATION.md) |
 | 📜 Attribution | [ATTRIBUTION.md](ATTRIBUTION.md) |
 

@@ -1,6 +1,6 @@
-aivp — Awesome AI Video Prompts (v2.0.0)
+aivp — Awesome AI Video Prompts (v2.1.0)
 
-108 curated prompts that diff 12 scenes across 9 video models, plus 2509
+126 curated prompts that diff 14 scenes across 9 video models, plus 2509
 attributed prompts imported from 10 MIT open-source collections. Includes a
 structural translator, linter, FreeCreate Studio deep-link builder, and a
 zero-dependency read-only MCP server over stdio.
@@ -12,7 +12,7 @@ CURATED LAYER
   list [--models]             List scenes (add --models for coverage)
   show <scene> [--model id]   Print a scene, or one model's prompt
   search <query>              Keyword search across curated scenes
-  models [--active] [--json]  Print the 2026-12-30 model capability registry
+  models [--active] [--json]  Print the 2027-01-02 model capability registry
 
 IMPORTED LAYER
   library                     Sources, families, confidence tiers
@@ -37,10 +37,11 @@ OPTIONS
   --category <c>      Filter by scene category
   --family <f>        Filter imported records by model family
   --source <id>       Filter imported records by upstream collection
-  --kind <k>          prompt | snippet (imported) or the validation prompt kind
+  --kind <k>          prompt | snippet (imported) or validation workflow kind
+                      (text-to-video | image-to-video | motion-control | reference-to-video | video-extension)
   --language <l>      zh | en
   --tier <t>          official | official-platform | reputable-3rd-party | ...
-  --surface <s>       deeplink surface: video | image | sticker | motion
+  --surface <s>       deeplink surface: video | image | sticker | motion | i2v | reference | extend
   --utm-source <s>    deeplink optional UTM source tag
   --utm-medium <m>    deeplink optional UTM medium tag
   --limit <n>         Max results (default 10)
@@ -51,14 +52,15 @@ OPTIONS
   --allow-errors      Exit 0 even when lint errors exist
 
 EXAMPLES
-  aivp search "ecommerce runway" --limit 5
-  aivp show scene-11-ecommerce-runway --model kling-4.5
+  aivp search "character turnaround" --limit 5
+  aivp show scene-13-character-consistency --model seedance-2.6
+  aivp show scene-14-clip-extension --model kling-4.5
   aivp find "starship bridge" --family minimax --kind prompt
   aivp get "lanshu-video-kit::sd-001"
   aivp translate sora-2 kling-4.5 ./my-prompt.txt
-  cat prompt.txt | aivp validate seedance-2.6
+  cat prompt.txt | aivp validate seedance-2.6 --kind reference-to-video
   aivp validate --all --verbose
-  aivp deeplink kling-4.5 "Slow orbital shot of amber glass bottle" --json
+  aivp deeplink seedance-2.6 "Lock character identity from turnaround sheet" --surface reference --json
   aivp mcp
 
 Curated model ids (and modern aliases):

@@ -1,7 +1,7 @@
 {
   "name": "awesome-ai-video-prompts",
-  "version": "2.0.0",
-  "description": "Cross-model AI video prompt library (108 curated + 2,509 imported prompts), translator, linter, and zero-dependency read-only MCP server for Claude Desktop, Cursor, and VS Code.",
+  "version": "2.1.0",
+  "description": "Cross-model AI video prompt library (126 curated + 2,509 imported prompts), translator, linter, and zero-dependency read-only MCP server for Claude Desktop, Cursor, and VS Code.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://freecreate.app",

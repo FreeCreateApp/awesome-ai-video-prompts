@@ -9,8 +9,8 @@ import { validatePrompt, validateAll, countWords } from "../src/validate.mjs";
 const models = loadModels();
 const scenes = loadScenes();
 
-test("dataset: 12 scenes, every scene covers every model", () => {
-  assert.equal(scenes.length, 12);
+test("dataset: 14 scenes, every scene covers every model", () => {
+  assert.equal(scenes.length, 14);
   for (const scene of scenes) {
     assert.ok(scene.id, "scene id");
     assert.ok(scene.title, "scene title");
@@ -21,14 +21,19 @@ test("dataset: 12 scenes, every scene covers every model", () => {
   }
 });
 
-test("models: resolves modern 2026-12-30 aliases to canonical model IDs", () => {
+test("models: resolves modern aliases and model-hub slugs to canonical model IDs", () => {
   assert.equal(resolveModelId("kling-4.5", models), "kling-3.0");
+  assert.equal(resolveModelId("kling-ai", models), "kling-3.0");
   assert.equal(resolveModelId("seedance-2.6", models), "seedance-2.0");
+  assert.equal(resolveModelId("seedance-ai", models), "seedance-2.0");
   assert.equal(resolveModelId("wan-3.0", models), "wan-2.7");
+  assert.equal(resolveModelId("wan-ai", models), "wan-2.7");
   assert.equal(resolveModelId("omni-1.2-flash", models), "gemini-omni");
   assert.equal(resolveModelId("minimax-h3", models), "hailuo-02");
+  assert.equal(resolveModelId("minimax-ai", models), "hailuo-02");
   assert.equal(resolveModelId("happyhorse-1.1", models), "happyhorse-1.0");
   assert.equal(resolveModelId("veo-3-1", models), "veo-3.1");
+  assert.equal(resolveModelId("google-veo", models), "veo-3.1");
   assert.equal(resolveModelId("does-not-exist", models), null);
 });
 
@@ -53,6 +58,34 @@ test("validator: catches contradiction and placeholder", () => {
   assert.ok(ids.includes("placeholder"));
   assert.ok(ids.includes("contradiction:sharp-vs-grain"));
   assert.equal(result.ok, false);
+
+  const camConflict = validatePrompt(
+    "A locked-off stationary tripod shot with a fast orbit around the café table, no music, no watermark.",
+    "veo-3.1",
+    models,
+  );
+  assert.ok(camConflict.issues.some((i) => i.id === "contradiction:static-vs-moving-camera"));
+});
+
+test("validator: reference-to-video and video-extension workflow rules", () => {
+  const missingRef = validatePrompt(
+    "A courier walks across a sunny courtyard and turns toward camera, 50mm lens, no music, no watermark.",
+    "seedance-2.6",
+    models,
+    { kind: "reference-to-video" },
+  );
+  assert.equal(missingRef.ok, false);
+  assert.ok(missingRef.issues.some((i) => i.id === "no-reference-anchor" && i.level === "error"));
+  assert.ok(missingRef.issues.some((i) => i.id === "no-identity-lock" && i.level === "warning"));
+
+  const brokenExt = validatePrompt(
+    "Fade in from black on a cyclist rolling down a brick alley at dusk, 35mm lens, rain ambience, no music, no watermark.",
+    "veo-3.1",
+    models,
+    { kind: "video-extension" },
+  );
+  assert.ok(brokenExt.issues.some((i) => i.id === "no-continuity-anchor"));
+  assert.ok(brokenExt.issues.some((i) => i.id === "contradiction:extension-reset"));
 });
 
 test("validator: image-to-video needs a preservation clause", () => {
@@ -82,6 +115,8 @@ test("search: ranks the right scene first", () => {
     ["chrome liquid", "scene-09-abstract-liquid"],
     ["ecommerce runway trench coat", "scene-11-ecommerce-runway"],
     ["architectural relight pavilion dusk", "scene-12-architectural-relight"],
+    ["character turnaround reference sheet courier", "scene-13-character-consistency"],
+    ["clip extension rain alley cyclist bakery", "scene-14-clip-extension"],
   ];
   for (const [query, expected] of cases) {
     const [top] = searchScenes(query, scenes, { limit: 1 });

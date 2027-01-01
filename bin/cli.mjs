@@ -226,7 +226,7 @@ const COMMANDS = {
     const [model, ...rest] = positionals();
     if (!model) {
       throw new Error(
-        "Usage: aivp deeplink <model> <prompt-or-file|-> [--surface video|image|sticker|motion] [--json]",
+        "Usage: aivp deeplink <model> <prompt-or-file|-> [--surface video|image|sticker|motion|i2v|reference|extend] [--json]",
       );
     }
     const prompt = readPromptOrFile(rest);

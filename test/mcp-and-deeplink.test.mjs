@@ -22,24 +22,34 @@ import {
 test("deeplink: resolves modern model aliases and canonical IDs to allowlisted slugs", () => {
   const cases = [
     ["kling-4.5", "kling-4-5"],
+    ["kling-4.0", "kling-4-0"],
+    ["kling-4-0", "kling-4-0"],
     ["kling-3.0", "kling-4-5"],
+    ["kling-ai", "kling-4-5"],
     ["seedance-2.6", "seedance-2-6"],
     ["seedance-2.0", "seedance-2-6"],
+    ["seedance-ai", "seedance-2-6"],
     ["wan-3.0", "wan-3-0"],
     ["wan-2.7", "wan-3-0"],
+    ["wan-ai", "wan-3-0"],
     ["omni-1.2-flash", "omni-1-2-flash"],
     ["gemini-omni", "omni-1-2-flash"],
     ["veo-3.1", "veo-3-1"],
+    ["google-veo", "veo-3-1"],
     ["minimax-h3", "minimax-h3"],
+    ["minimax-ai", "minimax-h3"],
     ["hailuo-02", "minimax-h3"],
     ["happyhorse-1.1", "happyhorse-1-1"],
     ["vidu-q3-pro", "vidu-q3-pro"],
+    ["vidu-ai", "vidu-q3-pro"],
     ["pixverse-v7", "pixverse-v7"],
     ["kling-v3-motion-control", "kling-v3-motion-control"],
     ["nano-banana-3", "nano-banana-3"],
+    ["nano-banana", "nano-banana-3"],
     ["gpt-image-2-5", "gpt-image-2-5"],
     ["gpt-image-2-6", "gpt-image-2-6"],
     ["flux-2-pro", "flux-2-pro"],
+    ["flux-ai", "flux-2-pro"],
     ["muse-video-2", "muse-video-2"],
   ];
   for (const [input, expected] of cases) {
@@ -72,10 +82,13 @@ test("deeplink: enforces surfaces, sanitization, 2000-char cap, and auto_submit=
   assert.equal(parsed.searchParams.get("utm_medium"), "aivp");
   assert.equal(parsed.searchParams.get("auto_submit"), null);
 
-  // Surface paths
+  // Surface paths (aligned with live freecreate.app/.well-known/ai-catalog.json)
   assert.equal(new URL(buildStudioDeeplink({ model: "nano-banana-3", prompt: "test", surface: "image" }).url).pathname, "/generate");
-  assert.equal(new URL(buildStudioDeeplink({ model: "nano-banana-3", prompt: "test", surface: "sticker" }).url).pathname, "/features/ai-sticker-generator");
+  assert.equal(new URL(buildStudioDeeplink({ model: "nano-banana-3", prompt: "test", surface: "sticker" }).url).pathname, "/ai-sticker-generator");
   assert.equal(new URL(buildStudioDeeplink({ model: "kling-v3-motion-control", prompt: "test", surface: "motion" }).url).pathname, "/motion-control-ai");
+  assert.equal(new URL(buildStudioDeeplink({ model: "veo-3.1", prompt: "test", surface: "i2v" }).url).pathname, "/image-to-video-generator");
+  assert.equal(new URL(buildStudioDeeplink({ model: "seedance-2.6", prompt: "test", surface: "reference" }).url).pathname, "/reference-to-video");
+  assert.equal(new URL(buildStudioDeeplink({ model: "kling-4.5", prompt: "test", surface: "extend" }).url).pathname, "/ai-video-extender");
 
   // 2000-char cap
   const huge = "A".repeat(2500);
@@ -122,7 +135,7 @@ test("mcp: initialize, ping, notifications, and tools/list annotations contract"
   const init = await handle({ jsonrpc: "2.0", id: 1, method: "initialize", params: {} });
   assert.equal(init.result.protocolVersion, MCP_PROTOCOL_VERSION);
   assert.equal(init.result.serverInfo.name, "freecreate-awesome-ai-video-prompts");
-  assert.equal(init.result.serverInfo.version, "2.0.0");
+  assert.equal(init.result.serverInfo.version, "2.1.0");
   assert.ok(init.result.capabilities.tools);
   assert.ok(init.result.capabilities.resources);
 
@@ -165,19 +178,24 @@ test("mcp: executes all 7 read-only tools and handles invalid arguments cleanly"
   assert.equal(searchRes.result.structuredContent.curated[0].id, "scene-11-ecommerce-runway");
   assert.equal(searchRes.result.structuredContent.curated[0].selectedModel, "kling-3.0");
 
-  // 2. aivp_get_scene_diff
+  // 2. aivp_get_scene_diff (includes words, lintScore, and surface-aware safe Studio deeplink)
   const diffRes = await handle({
     jsonrpc: "2.0",
     id: 11,
     method: "tools/call",
     params: {
       name: "aivp_get_scene_diff",
-      arguments: { sceneId: "scene-12-architectural-relight", models: ["kling-4.5", "veo-3.1"] },
+      arguments: { sceneId: "scene-13-character-consistency", models: ["seedance-2.6", "kling-4.5", "sora-2"] },
     },
   });
   assert.equal(diffRes.result.isError, false);
   assert.ok(diffRes.result.structuredContent.anchor.subject);
-  assert.deepEqual(Object.keys(diffRes.result.structuredContent.models), ["kling-3.0", "veo-3.1"]);
+  assert.deepEqual(Object.keys(diffRes.result.structuredContent.models), ["seedance-2.0", "kling-3.0", "sora-2"]);
+  const sdEntry = diffRes.result.structuredContent.models["seedance-2.0"];
+  assert.ok(sdEntry.words > 50);
+  assert.equal(sdEntry.lintScore, 100);
+  assert.equal(new URL(sdEntry.deeplink).pathname, "/reference-to-video");
+  assert.equal(diffRes.result.structuredContent.models["sora-2"].deeplink, null);
 
   // 3. aivp_translate_prompt (Sora 2 migration → Kling 4.5 alias)
   const trRes = await handle({
@@ -198,7 +216,7 @@ test("mcp: executes all 7 read-only tools and handles invalid arguments cleanly"
   assert.equal(trRes.result.structuredContent.to, "kling-3.0");
   assert.match(trRes.result.structuredContent.prompt, /^Action: Rain falls on asphalt\./m);
 
-  // 4. aivp_validate_prompt (alias + retired error)
+  // 4. aivp_validate_prompt (alias + new reference-to-video & video-extension kinds)
   const valBad = await handle({
     jsonrpc: "2.0",
     id: 13,
@@ -212,6 +230,23 @@ test("mcp: executes all 7 read-only tools and handles invalid arguments cleanly"
   assert.equal(valBad.result.structuredContent.ok, false);
   assert.equal(valBad.result.structuredContent.modelId, "seedance-2.0");
 
+  const valR2v = await handle({
+    jsonrpc: "2.0",
+    id: 131,
+    method: "tools/call",
+    params: {
+      name: "aivp_validate_prompt",
+      arguments: {
+        prompt: "A courier walks across a sunny courtyard without naming any sheet.",
+        model: "seedance-2.6",
+        kind: "reference-to-video",
+      },
+    },
+  });
+  assert.equal(valR2v.result.isError, false);
+  assert.equal(valR2v.result.structuredContent.ok, false);
+  assert.ok(valR2v.result.structuredContent.issues.some((i) => i.id === "no-reference-anchor"));
+
   // 5. aivp_list_models
   const listAll = await handle({
     jsonrpc: "2.0",
@@ -219,7 +254,7 @@ test("mcp: executes all 7 read-only tools and handles invalid arguments cleanly"
     method: "tools/call",
     params: { name: "aivp_list_models", arguments: { activeOnly: false } },
   });
-  assert.equal(listAll.result.structuredContent.updated, "2026-12-30");
+  assert.equal(listAll.result.structuredContent.updated, "2027-01-02");
   assert.equal(listAll.result.structuredContent.count, 9);
 
   const listActive = await handle({
@@ -230,18 +265,26 @@ test("mcp: executes all 7 read-only tools and handles invalid arguments cleanly"
   });
   assert.equal(listActive.result.structuredContent.count, 8);
 
-  // 6. aivp_build_freecreate_deeplink
+  // 6. aivp_build_freecreate_deeplink (including new extend surface & utmCampaign)
   const dlOk = await handle({
     jsonrpc: "2.0",
     id: 16,
     method: "tools/call",
     params: {
       name: "aivp_build_freecreate_deeplink",
-      arguments: { model: "wan-3.0", prompt: "Architectural twilight push-in", surface: "video" },
+      arguments: {
+        model: "wan-3.0",
+        prompt: "Continuing seamlessly from the final frame into the lit bakery storefront",
+        surface: "extend",
+        utmCampaign: "weekly_sync",
+      },
     },
   });
   assert.equal(dlOk.result.isError, false);
   assert.equal(dlOk.result.structuredContent.model, "wan-3-0");
+  assert.equal(dlOk.result.structuredContent.surface, "extend");
+  assert.equal(new URL(dlOk.result.structuredContent.url).pathname, "/ai-video-extender");
+  assert.equal(new URL(dlOk.result.structuredContent.url).searchParams.get("utm_campaign"), "weekly_sync");
   assert.equal(dlOk.result.structuredContent.auto_submit, false);
   assert.equal(dlOk.result.structuredContent.requires_user_click_to_spend_credits, true);
 

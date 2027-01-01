@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-30",
-  "description": "Model families that appear in the imported corpus, plus late-2026 studio families in `extendedFamilies`. This is deliberately separate from prompts/models.json: that registry covers the nine models the curated scenes are written for, with label formats and per-model prompt structure.",
+  "updated": "2027-01-02",
+  "description": "Model families that appear in the imported corpus, plus active studio families in `extendedFamilies`. This is deliberately separate from prompts/models.json: that registry covers the nine models the curated scenes are written for, with label formats and per-model prompt structure.",
   "verificationLevels": {
-    "vendor-documented": "Capabilities read from vendor documentation or the vendor's own repository as of 2026-12-30.",
+    "vendor-documented": "Capabilities read from vendor documentation or the vendor's own repository as of 2027-01-02.",
     "third-party-only": "The model name appears in third-party prompt collections; no vendor page was retrievable to confirm capabilities.",
     "unverified": "Present in the corpus but neither vendor-documented nor described by a source this project trusts."
   },
@@ -120,8 +120,8 @@
       "vendor": "Google",
       "verification": "vendor-documented",
       "nativeAudio": true,
-      "durations": "short-form (provider-defined)",
-      "resolutions": "provider-defined",
+      "durations": "3–15 s (Omni 1.2 Flash)",
+      "resolutions": "360p / 720p / 1080p (1080p & Relight)",
       "aliases": ["gemini-omni", "omni-1.2-flash", "omni-1-2-flash", "Google Omni 1.2 Flash", "Gemini Omni Flash 1.1", "Gemini Omni Flash"],
       "note": "Instruction-style multimodal surface suited for iterative generation and refinement.",
       "sources": ["https://ai.google.dev/gemini-api/docs/models"]
@@ -249,6 +249,19 @@
       "freecreateSlugs": ["pixverse-v7"],
       "note": "Active studio video family tracked for stylized and fast social-format generation; no imported snapshot records yet.",
       "sources": ["https://pixverse.ai/"]
+    },
+    {
+      "family": "muse-video",
+      "name": "Muse Video 2",
+      "vendor": "Muse",
+      "verification": "vendor-documented",
+      "nativeAudio": null,
+      "durations": "5–10 s",
+      "resolutions": "720p / 1080p",
+      "aliases": ["muse-video", "muse-video-2", "Muse Video 2"],
+      "freecreateSlugs": ["muse-video-2"],
+      "note": "Active studio text-to-video and image-to-video family synced from FreeCreate's live AI catalog; no imported snapshot records yet.",
+      "sources": ["https://freecreate.app/models/muse-video-2"]
     }
   ]
 }

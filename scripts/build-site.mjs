@@ -143,7 +143,7 @@ try {
 } catch (_) {}
 </script>
 <title>Awesome AI Video Prompts — ${counts.curated} Curated + ${counts.imported.toLocaleString("en-US")} Imported Prompts · MCP Ready</title>
-<meta name="description" content="Cross-model AI video prompt library: ${counts.curated} curated prompts across ${counts.scenes} scenes and ${counts.models} models (2026-12-30), ${counts.imported} attributed open-source prompts, structural translator, linter, and zero-dependency read-only MCP server.">
+<meta name="description" content="Cross-model AI video prompt library: ${counts.curated} curated prompts across ${counts.scenes} scenes and ${counts.models} models (${escHtml(registry.updated)}), ${counts.imported} attributed open-source prompts, structural translator, linter, and zero-dependency read-only MCP server.">
 <meta property="og:title" content="Awesome AI Video Prompts · FreeCreate">
 <meta property="og:description" content="${counts.curated} curated + ${counts.imported} imported prompts · ${counts.models} models · ${counts.mcpTools} read-only MCP tools · 0 deps · MIT">
 <meta property="og:type" content="website">
@@ -744,12 +744,14 @@ try {
   }
   .segmented {
     display: inline-flex;
+    flex-wrap: wrap;
+    max-width: 100%;
     background: var(--surface-2);
     border: 1px solid var(--line);
     border-radius: 10px;
     padding: 3px;
     gap: 3px;
-    flex: none;
+    flex: 0 1 auto;
   }
   .segmented button {
     border: 0;
@@ -820,6 +822,7 @@ try {
     display: grid;
     gap: 16px;
   }
+  .cards-grid > * { min-width: 0; }
   article.card {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -1069,6 +1072,7 @@ try {
     border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: 18px;
+    min-width: 0;
   }
   .pane-title {
     margin: 0 0 12px;
@@ -1148,6 +1152,7 @@ try {
     display: grid;
     gap: 20px;
   }
+  .mcp-layout > * { min-width: 0; }
   .safety-banner {
     display: flex;
     flex-wrap: wrap;
@@ -1158,6 +1163,7 @@ try {
     border-radius: var(--radius);
     background: var(--surface);
     border: 1px solid var(--line);
+    min-width: 0;
   }
   .safety-pills {
     display: flex;
@@ -1166,7 +1172,7 @@ try {
   }
   .tools-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
     gap: 14px;
   }
   .tool-card {
@@ -1177,6 +1183,7 @@ try {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    min-width: 0;
   }
   .tool-card-head {
     display: flex;
@@ -1190,6 +1197,7 @@ try {
     font-size: 13.5px;
     font-weight: 700;
     color: var(--accent);
+    overflow-wrap: anywhere;
   }
   .tool-badges { display: inline-flex; gap: 5px; flex-wrap: wrap; }
   .tool-desc { margin: 0; font-size: 13.5px; color: var(--muted); }
@@ -1352,6 +1360,7 @@ try {
     font-size: 13px;
     display: grid;
     gap: 5px;
+    overflow-wrap: anywhere;
   }
   footer.site-footer {
     border-top: 1px solid var(--line);
@@ -1410,7 +1419,7 @@ try {
     <a class="brand" href="#top">
       <span class="brand-mark" aria-hidden="true">FC</span>
       <span>FreeCreate · AIVP</span>
-      <span class="brand-ver">v2.0</span>
+      <span class="brand-ver">v2.1</span>
     </a>
     <nav class="topbar-nav" aria-label="Quick sections">
       <button type="button" data-jump="curated">Scenes</button>
@@ -1478,7 +1487,7 @@ try {
     <div role="tabpanel" id="panel-curated" aria-labelledby="tab-curated">
       <div class="panel-inner">
         <div class="toolbar">
-          <input class="field-input" id="q" type="search" placeholder="Search ${counts.scenes} scenes — 'runway', 'architectural', 'wuxia', 'dialogue', 'chrome'…" autocomplete="off">
+          <input class="field-input" id="q" type="search" placeholder="Search ${counts.scenes} scenes — 'turnaround', 'extension', 'runway', 'architectural', 'wuxia'…" autocomplete="off">
           <select class="field-select" id="cat" aria-label="Filter by category"><option value="">All categories</option></select>
           <select class="field-select" id="model" aria-label="Filter by model"><option value="">All models</option></select>
           <div class="segmented" role="group" aria-label="Comparison view mode">
@@ -1530,7 +1539,8 @@ try {
           <button type="button" class="chip-btn" data-sample="sora-kling">Sora 2 → Kling 4.5 (Wuxia)</button>
           <button type="button" class="chip-btn" data-sample="sora-veo">Sora 2 → Veo 3.1 (Product Hero)</button>
           <button type="button" class="chip-btn" data-sample="kling-wan">Kling 4.5 → Wan 3.0 (Runway Lookbook)</button>
-          <button type="button" class="chip-btn" data-sample="kling-hh">Kling 4.5 → HappyHorse 1.1 (Pavilion Dusk)</button>
+          <button type="button" class="chip-btn" data-sample="r2v-kling">Sora 2 → Seedance 2.6 (Turnaround R2V)</button>
+          <button type="button" class="chip-btn" data-sample="ext-veo">Kling 4.5 → Veo 3.1 (Clip Extension)</button>
           <button type="button" class="chip-btn" data-sample="lint-bad">Lint Demo: Contradictions + Placeholder</button>
         </div>
         <div class="playground-grid">
@@ -1544,6 +1554,8 @@ try {
                   <option value="text-to-video">text-to-video</option>
                   <option value="image-to-video">image-to-video</option>
                   <option value="motion-control">motion-control</option>
+                  <option value="reference-to-video">reference-to-video</option>
+                  <option value="video-extension">video-extension</option>
                 </select>
               </label>
             </div>
@@ -1645,9 +1657,12 @@ ${mcpToolCardsHtml}
               <select class="field-select" id="dl-model" aria-label="Deep link model"></select>
               <select class="field-select" id="dl-surface" aria-label="Deep link surface">
                 <option value="video">/video (Video Studio)</option>
+                <option value="i2v">/image-to-video-generator (Image to Video)</option>
+                <option value="reference">/reference-to-video (Reference to Video)</option>
+                <option value="extend">/ai-video-extender (Clip Extender)</option>
                 <option value="motion">/motion-control-ai (Motion Control)</option>
                 <option value="image">/generate (Image Studio)</option>
-                <option value="sticker">/features/ai-sticker-generator (Stickers)</option>
+                <option value="sticker">/ai-sticker-generator (Stickers)</option>
               </select>
               <input class="field-input" id="dl-prompt" type="text" value="A cantilevered cedar-and-glass pavilion beside a reflection pool shifts from golden afternoon sun into cobalt blue-hour dusk, slow 24mm push-in, coastal breeze, no music." aria-label="Deep link prompt">
             </div>
@@ -1902,12 +1917,20 @@ ${modelTableRows}
   diffASel.value = "kling-3.0";
   diffBSel.value = "veo-3.1";
 
+  function surfaceForCategory(category) {
+    if (category === "motion-control") return "motion";
+    if (category === "image-to-video") return "i2v";
+    if (category === "reference-to-video") return "reference";
+    if (category === "video-extension") return "extend";
+    return "video";
+  }
+
   function buildPromptFrame(scene, modelId, campaign) {
     const m = modelMap.get(modelId);
     const entry = scene.prompts[modelId];
     const promptText = entry.prompt.trim();
     const words = countWords(promptText);
-    const surface = scene.category === "motion-control" ? "motion" : "video";
+    const surface = surfaceForCategory(scene.category);
     const isRetired = m?.status === "retired";
     const targetSlug = isRetired ? "veo-3-1" : (m?.freecreateSlug || "veo-3-1");
     const studioUrl = studioDeepLink(targetSlug, promptText, surface, campaign);
@@ -1946,7 +1969,7 @@ ${modelTableRows}
       migrateBtn.addEventListener("click", () => {
         pgFrom.value = "sora-2";
         pgTo.value = "kling-3.0";
-        pgKind.value = scene.category === "image-to-video" ? "image-to-video" : scene.category === "motion-control" ? "motion-control" : "text-to-video";
+        pgKind.value = ["image-to-video", "motion-control", "reference-to-video", "video-extension"].includes(scene.category) ? scene.category : "text-to-video";
         pgInput.value = promptText;
         runPlayground();
         activateTab("playground");
@@ -2366,11 +2389,15 @@ ${modelTableRows}
     { id: "slow-vs-fast", a: /\\bslow[- ]?motion\\b/i, b: /\\b(high[- ]?speed|fast[- ]?action|rapid motion)\\b/i, message: "Slow motion and high-speed action cancel each other out." },
     { id: "cinematic-vs-handheld", a: /\\b(cinematic|anamorphic|dolly|steadicam)\\b/i, b: /\\b(handheld|shaky|verite|vérité)\\b/i, message: "Locked-off cinematic language conflicts with handheld documentary language." },
     { id: "no-zoom-vs-zoom", a: /\\bno (zoom|push in|dolly)\\b/i, b: /\\b(slow push in|zoom in|dolly in)\\b/i, message: "Prompt forbids zoom while also requesting a zoom move." },
+    { id: "static-vs-moving-camera", a: /\\b(locked[- ]?off|static camera|stationary tripod)\\b/i, b: /\\b(?<!no\\s)(dolly|orbit|tracking shot|whip pan|crane shot|steadicam)\\b/i, message: "Static/locked-off camera conflicts with a moving-camera shot." },
   ];
   const ARTISTS = ["wes anderson", "tarantino", "nolan", "villeneuve", "miyazaki", "ghibli", "kubrick", "fincher", "spielberg", "jeunet", "burton"];
   const PLACEHOLDER_RE = /\\[(?=[^\\]"']*[A-Z]{3,})[^\\]"']{1,60}\\]|<(?=[^>"']*[A-Z]{3,})[^>"']{1,60}>|\\{[A-Za-z][A-Za-z ]{2,}\\}|\\b(BRAND NAME|CHARACTER NAME|PRODUCT NAME|CITY NAME)\\b/;
   const I2V_RE = /\\b(reference image|supplied image|the source image|animate this|animate the still|the supplied still|input_reference)\\b/i;
-  const PRESERVE_RE = /\\b(keep|preserve|unchanged|identical|exactly as|same face|same pose)\\b/i;
+  const PRESERVE_RE = /\\b(keep|preserve|unchanged|identical|exactly as|same face|same pose|consistent|lock)\\b/i;
+  const REF_ANCHOR_RE = /\\b(reference (sheet|image|photo|portrait|turnaround)|turnaround (reference )?sheet|character (turnaround|sheet)|image 1|supplied (turnaround|sheet|character|reference))\\b/i;
+  const EXT_CONT_RE = /\\b(continu(e|ing|ation)|extend(ing)?|from the (last|final|ending) frame|seamless(ly)?|pick(s|ing)? up (directly )?from|match(ing)? (the )?(previous|ending|last))\\b/i;
+  const EXT_RESET_RE = /\\b(fade in from black|cut to a (brand )?new scene|brand new location|jump cut to)\\b/i;
   const AUDIO_RE = /\\b(audio|sound|music|dialogue|voice|sfx|ambien|room tone|wind|rain|silence)\\b/i;
   const NO_MUSIC_RE = /\\bno music\\b/i;
   const NEG_RE = /\\b(negative|avoid|no watermark|no subtitles|no logo|no text|do not|don't)\\b/i;
@@ -2412,6 +2439,14 @@ ${modelTableRows}
     if ((kind === "image-to-video" || I2V_RE.test(prompt)) && !PRESERVE_RE.test(prompt)) add("warning", "no-preservation", "Image-to-video prompts should state what stays unchanged.");
     if (!NEG_RE.test(prompt) && model.format !== "instruction") add("info", "no-negatives", "No negative constraints found (e.g. 'no watermark, no subtitles').");
     if (kind === "motion-control" && !/\\b(reference (video|clip)|video 1)\\b/i.test(prompt)) add("error", "no-motion-source", "Motion-control prompts must name the reference video/clip.");
+    if (kind === "reference-to-video") {
+      if (!REF_ANCHOR_RE.test(prompt)) add("error", "no-reference-anchor", "Reference-to-video prompts must name the reference sheet or character image they anchor to.");
+      if (!PRESERVE_RE.test(prompt)) add("warning", "no-identity-lock", "Reference-to-video prompts should explicitly lock face, wardrobe, or proportions.");
+    }
+    if (kind === "video-extension") {
+      if (!EXT_CONT_RE.test(prompt)) add("warning", "no-continuity-anchor", "Clip-extension prompts should anchor continuation from the previous/final frame (lens, light, wardrobe).");
+      if (EXT_RESET_RE.test(prompt)) add("warning", "contradiction:extension-reset", "Clip-extension prompt requests a hard reset that breaks seamless continuation.");
+    }
 
     const errs = issues.filter((i) => i.level === "error").length;
     const warns = issues.filter((i) => i.level === "warning").length;
@@ -2454,7 +2489,7 @@ ${modelTableRows}
     const res = translateClient(raw, pgFrom.value, pgTo.value);
     const lint = validateClient(res.prompt, pgTo.value, pgKind.value);
     const target = modelMap.get(pgTo.value);
-    const surface = pgKind.value === "motion-control" ? "motion" : "video";
+    const surface = surfaceForCategory(pgKind.value);
     const slug = target?.status === "retired" ? "veo-3-1" : (target?.freecreateSlug || "veo-3-1");
 
     pgOutput.textContent = res.prompt;
@@ -2503,9 +2538,13 @@ ${modelTableRows}
       from: "kling-3.0", to: "wan-2.7", kind: "image-to-video",
       prompt: scenes.find((s) => s.id === "scene-11-ecommerce-runway")?.prompts["kling-3.0"]?.prompt || "",
     },
-    "kling-hh": {
-      from: "kling-3.0", to: "happyhorse-1.0", kind: "text-to-video",
-      prompt: scenes.find((s) => s.id === "scene-12-architectural-relight")?.prompts["kling-3.0"]?.prompt || "",
+    "r2v-kling": {
+      from: "sora-2", to: "seedance-2.0", kind: "reference-to-video",
+      prompt: scenes.find((s) => s.id === "scene-13-character-consistency")?.prompts["sora-2"]?.prompt || "",
+    },
+    "ext-veo": {
+      from: "kling-3.0", to: "veo-3.1", kind: "video-extension",
+      prompt: scenes.find((s) => s.id === "scene-14-clip-extension")?.prompts["kling-3.0"]?.prompt || "",
     },
     "lint-bad": {
       from: "veo-3.1", to: "veo-3.1", kind: "image-to-video",

@@ -21,16 +21,32 @@ import {
 import { searchScenes } from "./search.mjs";
 import { searchLibrary } from "./library.mjs";
 import { translate } from "./translate.mjs";
-import { validatePrompt } from "./validate.mjs";
-import { buildStudioDeeplink, fetchLiveCatalog } from "./deeplink.mjs";
+import { validatePrompt, countWords } from "./validate.mjs";
+import { buildStudioDeeplink, fetchLiveCatalog, STUDIO_SURFACES } from "./deeplink.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(here, "..");
 
+const bundledRegistry = loadModelsRegistry();
+const bundledScenes = loadScenes();
+const bundledCuratedPromptCount = bundledScenes.reduce(
+  (sum, s) => sum + Object.keys(s.prompts ?? {}).length,
+  0,
+);
+const bundledModelCount = bundledRegistry.models.length;
+const VALIDATE_KINDS = Object.freeze([
+  "text-to-video",
+  "image-to-video",
+  "motion-control",
+  "reference-to-video",
+  "video-extension",
+]);
+const DEEPLINK_SURFACES = Object.freeze(Object.keys(STUDIO_SURFACES));
+
 export const MCP_PROTOCOL_VERSION = "2025-03-26";
 export const MCP_SERVER_INFO = Object.freeze({
   name: "freecreate-awesome-ai-video-prompts",
-  version: "2.0.0",
+  version: "2.1.0",
 });
 
 const LOCAL_READONLY_ANNOTATIONS = Object.freeze({
@@ -51,7 +67,7 @@ export const MCP_TOOLS = Object.freeze([
   {
     name: "aivp_search_prompts",
     description:
-      "Search curated cross-model scenes (108 prompts across 12 scenes × 9 models) and the 2,509-prompt attributed open-source library.",
+      `Search curated cross-model scenes (${bundledCuratedPromptCount} prompts across ${bundledScenes.length} scenes × ${bundledModelCount} models) and the 2,509-prompt attributed open-source library.`,
     annotations: LOCAL_READONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
@@ -59,7 +75,7 @@ export const MCP_TOOLS = Object.freeze([
       properties: {
         query: {
           type: "string",
-          description: "Search keywords (e.g. 'wuxia rain', 'ecommerce runway', 'architectural dusk').",
+          description: "Search keywords (e.g. 'character turnaround', 'clip extension', 'wuxia rain', 'architectural dusk').",
         },
         scope: {
           type: "string",
@@ -77,7 +93,7 @@ export const MCP_TOOLS = Object.freeze([
         },
         category: {
           type: "string",
-          description: "Optional scene category filter (e.g. 'product-commercial', 'ecommerce-fashion', 'architecture').",
+          description: "Optional scene category filter (e.g. 'reference-to-video', 'video-extension', 'ecommerce-fashion', 'architecture').",
         },
         limit: {
           type: "integer",
@@ -92,7 +108,7 @@ export const MCP_TOOLS = Object.freeze([
   {
     name: "aivp_get_scene_diff",
     description:
-      "Return a curated scene's 7-field invariant anchor plus side-by-side prompts and authoring notes for 2 or more video models.",
+      "Return a curated scene's 7-field invariant anchor plus side-by-side prompts, lint scores, safe Studio deep links, and authoring notes for 2 or more video models.",
     annotations: LOCAL_READONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
@@ -101,7 +117,7 @@ export const MCP_TOOLS = Object.freeze([
       properties: {
         sceneId: {
           type: "string",
-          description: "Scene ID or suffix (e.g. 'scene-11-ecommerce-runway', 'wuxia-duel').",
+          description: "Scene ID or suffix (e.g. 'scene-13-character-consistency', 'scene-14-clip-extension', 'wuxia-duel').",
         },
         models: {
           type: "array",
@@ -141,7 +157,7 @@ export const MCP_TOOLS = Object.freeze([
   {
     name: "aivp_validate_prompt",
     description:
-      "Lint an AI video prompt against a model profile and return a 0–100 score plus actionable issues (placeholders, contradictions, missing labels, I2V preservation, retired models).",
+      "Lint an AI video prompt against a model profile and return a 0–100 score plus actionable issues (placeholders, contradictions, missing labels, I2V/R2V/extension anchors, retired models).",
     annotations: LOCAL_READONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
@@ -158,9 +174,9 @@ export const MCP_TOOLS = Object.freeze([
         },
         kind: {
           type: "string",
-          enum: ["text-to-video", "image-to-video", "motion-control"],
+          enum: [...VALIDATE_KINDS],
           default: "text-to-video",
-          description: "Workflow kind so I2V preservation and motion-source rules apply accurately.",
+          description: "Workflow kind so I2V preservation, motion-source, R2V reference-sheet, and clip-extension continuity rules apply accurately.",
         },
       },
     },
@@ -168,7 +184,7 @@ export const MCP_TOOLS = Object.freeze([
   {
     name: "aivp_list_models",
     description:
-      "Return the 2026-12-30 verified AI video model capability registry including aliases, formats, native audio support, durations, and FreeCreate studio URLs.",
+      `Return the ${bundledRegistry.updated} verified AI video model capability registry including aliases, formats, native audio support, durations, and FreeCreate studio URLs.`,
     annotations: LOCAL_READONLY_ANNOTATIONS,
     inputSchema: {
       type: "object",
@@ -202,9 +218,9 @@ export const MCP_TOOLS = Object.freeze([
         },
         surface: {
           type: "string",
-          enum: ["video", "image", "sticker", "motion"],
+          enum: [...DEEPLINK_SURFACES],
           default: "video",
-          description: "Target FreeCreate studio surface.",
+          description: "Target FreeCreate studio surface (video, image, sticker, motion, i2v, reference, extend).",
         },
         utmSource: {
           type: "string",
@@ -213,6 +229,10 @@ export const MCP_TOOLS = Object.freeze([
         utmMedium: {
           type: "string",
           description: "Optional UTM medium tag.",
+        },
+        utmCampaign: {
+          type: "string",
+          description: "Optional UTM campaign tag.",
         },
       },
     },
@@ -242,13 +262,13 @@ export const MCP_RESOURCES = Object.freeze([
   {
     uri: "aivp://models",
     name: "Model Capability Registry",
-    description: "2026-12-30 verified AI video model registry (prompts/models.json).",
+    description: `${bundledRegistry.updated} verified AI video model registry (prompts/models.json).`,
     mimeType: "application/json",
   },
   {
     uri: "aivp://scenes",
     name: "Curated Cross-Model Scenes",
-    description: "12 curated cross-model scenes × 9 models (108 prompts) with 7-field anchors.",
+    description: `${bundledScenes.length} curated cross-model scenes × ${bundledModelCount} models (${bundledCuratedPromptCount} prompts) with 7-field anchors.`,
     mimeType: "application/json",
   },
   {
@@ -399,11 +419,34 @@ export function createMcpHandler({
           targetIds = Object.keys(scene.prompts ?? {});
         }
 
+        const sceneKind = VALIDATE_KINDS.includes(scene.category) ? scene.category : "text-to-video";
+        const sceneSurface =
+          scene.category === "motion-control"
+            ? "motion"
+            : scene.category === "image-to-video"
+              ? "i2v"
+              : scene.category === "reference-to-video"
+                ? "reference"
+                : scene.category === "video-extension"
+                  ? "extend"
+                  : "video";
+
         const comparison = {};
         for (const id of targetIds) {
           const entry = scene.prompts?.[id];
           const meta = modelById.get(id);
           if (!entry) continue;
+          const lint = validatePrompt(entry.prompt, id, models, { kind: sceneKind, libraryMode: true });
+          const deeplink =
+            meta?.status === "active" && meta?.freecreateSlug
+              ? buildStudioDeeplink({
+                  model: meta.freecreateSlug,
+                  prompt: entry.prompt,
+                  surface: sceneSurface,
+                  utmSource: "mcp",
+                  utmMedium: "aivp_diff",
+                }).url
+              : null;
           comparison[id] = {
             modelId: id,
             name: meta?.name ?? id,
@@ -412,6 +455,9 @@ export function createMcpHandler({
             format: meta?.format ?? null,
             freecreateSlug: meta?.freecreateSlug ?? null,
             freecreateUrl: meta?.freecreateUrl ?? null,
+            words: countWords(entry.prompt),
+            lintScore: lint.score,
+            deeplink,
             prompt: entry.prompt,
             notes: entry.notes ?? null,
           };
@@ -452,8 +498,8 @@ export function createMcpHandler({
           return toolFailure("`model` ID or alias is required.");
         }
         const kind = params.kind ?? "text-to-video";
-        if (!["text-to-video", "image-to-video", "motion-control"].includes(kind)) {
-          return toolFailure(`Invalid kind "${kind}". Expected text-to-video, image-to-video, or motion-control.`);
+        if (!VALIDATE_KINDS.includes(kind)) {
+          return toolFailure(`Invalid kind "${kind}". Expected ${VALIDATE_KINDS.join(", ")}.`);
         }
         try {
           const result = validatePrompt(params.prompt, params.model, models, { kind });
@@ -489,6 +535,7 @@ export function createMcpHandler({
             surface: params.surface ?? "video",
             utmSource: params.utmSource ?? "mcp",
             utmMedium: params.utmMedium ?? "aivp",
+            utmCampaign: params.utmCampaign,
           });
           return toolSuccess(link);
         } catch (err) {
